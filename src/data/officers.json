@@ -1,0 +1,864 @@
+{
+  "source": {
+    "description": "Lebanese Army official website (lebarmy.gov.lb), compiled by the Gherbal Initiative.",
+    "compiledOn": "2026-09-01",
+    "commandersUrl": "https://www.lebarmy.gov.lb/en/army_commanders",
+    "chiefsOfStaffUrl": "https://www.lebarmy.gov.lb/en/chiefs_of_staff",
+    "profileUrlBase": "https://www.lebarmy.gov.lb/en/content/"
+  },
+  "countedUntil": "2026-12-01",
+  "officers": [
+    {
+      "id": "toufic-salem-chief",
+      "post": "chief",
+      "name": {
+        "en": "Toufic Salem",
+        "ar": "توفيق سالم"
+      },
+      "rank": "brigadier-general",
+      "startDate": "1945-08-01",
+      "endDate": "1958-12-31",
+      "birthYear": 1904,
+      "town": {
+        "en": "Tyre",
+        "ar": "صور"
+      },
+      "caza": "tyre",
+      "mapPosition": {
+        "x": 36.3,
+        "y": 197.7
+      },
+      "languages": [
+        "french"
+      ],
+      "children": 3,
+      "armyPage": "toufic-salem-0"
+    },
+    {
+      "id": "fouad-shehab",
+      "post": "commander",
+      "name": {
+        "en": "Fouad Shehab",
+        "ar": "فؤاد شهاب"
+      },
+      "rank": "major-general",
+      "startDate": "1945-08-01",
+      "endDate": "1958-09-22",
+      "birthYear": 1902,
+      "town": {
+        "en": "Ghazir",
+        "ar": "غزير"
+      },
+      "caza": "keserwan",
+      "mapPosition": {
+        "x": 87.5,
+        "y": 91
+      },
+      "languages": [
+        "french"
+      ],
+      "children": 0,
+      "armyPage": "fouad-shehab"
+    },
+    {
+      "id": "toufic-salem-commander",
+      "post": "commander",
+      "name": {
+        "en": "Toufic Salem",
+        "ar": "توفيق سالم"
+      },
+      "rank": "major-general",
+      "startDate": "1958-10-09",
+      "endDate": "1959-01-31",
+      "birthYear": 1904,
+      "town": {
+        "en": "Tyre",
+        "ar": "صور"
+      },
+      "caza": "tyre",
+      "mapPosition": {
+        "x": 36.3,
+        "y": 197.7
+      },
+      "languages": [
+        "french"
+      ],
+      "children": 3,
+      "armyPage": "toufic-salem"
+    },
+    {
+      "id": "youssef-chmeit",
+      "post": "chief",
+      "name": {
+        "en": "Youssef Chmeit",
+        "ar": "يوسف شميط"
+      },
+      "rank": "general",
+      "startDate": "1959-01-01",
+      "endDate": "1971-06-11",
+      "birthYear": 1910,
+      "town": {
+        "en": "Aley",
+        "ar": "عاليه"
+      },
+      "caza": "aley",
+      "mapPosition": {
+        "x": 78.9,
+        "y": 121
+      },
+      "languages": [
+        "french",
+        "english"
+      ],
+      "children": 2,
+      "armyPage": "youssef-chmeit"
+    },
+    {
+      "id": "adel-shehab",
+      "post": "commander",
+      "name": {
+        "en": "Adel Shehab",
+        "ar": "عادل شهاب"
+      },
+      "rank": "major-general",
+      "startDate": "1959-02-01",
+      "endDate": "1965-06-30",
+      "birthYear": 1903,
+      "town": {
+        "en": "Hadath",
+        "ar": "الحدث"
+      },
+      "caza": "baabda",
+      "mapPosition": {
+        "x": 69.5,
+        "y": 113.4
+      },
+      "languages": [
+        "french"
+      ],
+      "children": 2,
+      "armyPage": "adel-shehab"
+    },
+    {
+      "id": "emile-boustany",
+      "post": "commander",
+      "name": {
+        "en": "Emile Boustany",
+        "ar": "إميل بستاني"
+      },
+      "rank": "general",
+      "startDate": "1965-07-01",
+      "endDate": "1970-01-06",
+      "birthYear": 1909,
+      "town": {
+        "en": "Junieh",
+        "ar": "جونيه"
+      },
+      "caza": "keserwan",
+      "mapPosition": {
+        "x": 84.3,
+        "y": 94.7
+      },
+      "languages": [
+        "french",
+        "english"
+      ],
+      "children": 3,
+      "armyPage": "emile-boustany"
+    },
+    {
+      "id": "jean-njeim",
+      "post": "commander",
+      "name": {
+        "en": "Jean Njeim",
+        "ar": "جان نجيم"
+      },
+      "rank": "general",
+      "startDate": "1970-01-07",
+      "endDate": "1971-07-24",
+      "birthYear": 1915,
+      "town": {
+        "en": "Kfartyeh",
+        "ar": "كفرتيه"
+      },
+      "caza": "keserwan",
+      "mapPosition": {
+        "x": 99,
+        "y": 93
+      },
+      "languages": [
+        "french",
+        "english"
+      ],
+      "children": 2,
+      "armyPage": "jean-njeim"
+    },
+    {
+      "id": "said-nasrallah",
+      "post": "chief",
+      "name": {
+        "en": "Said Nasrallah",
+        "ar": "سعيد نصرالله"
+      },
+      "rank": "general",
+      "startDate": "1971-06-12",
+      "endDate": "1976-06-30",
+      "birthYear": 1916,
+      "town": {
+        "en": "Jdeidet El Chuf",
+        "ar": "جديدة الشوف"
+      },
+      "caza": "chouf",
+      "mapPosition": {
+        "x": 79.1,
+        "y": 138.1
+      },
+      "languages": [
+        "french",
+        "english"
+      ],
+      "children": 6,
+      "armyPage": "said-nasrallah"
+    },
+    {
+      "id": "iskandar-ghanem",
+      "post": "commander",
+      "name": {
+        "en": "Iskandar Ghanem",
+        "ar": "إسكندر غانم"
+      },
+      "rank": "general",
+      "startDate": "1971-07-25",
+      "endDate": "1975-09-09",
+      "birthYear": 1911,
+      "town": {
+        "en": "Sagbyn",
+        "ar": "صغبين"
+      },
+      "caza": "west-bekaa",
+      "mapPosition": {
+        "x": 90.4,
+        "y": 144.4
+      },
+      "languages": [
+        "french",
+        "english"
+      ],
+      "children": 3,
+      "armyPage": "iskandar-ghanem"
+    },
+    {
+      "id": "hanna-said",
+      "post": "commander",
+      "name": {
+        "en": "Hanna Saïd",
+        "ar": "حنا سعيد"
+      },
+      "rank": "general",
+      "startDate": "1975-09-10",
+      "endDate": "1977-03-27",
+      "birthYear": 1923,
+      "town": {
+        "en": "Klaya",
+        "ar": "القليعة"
+      },
+      "caza": "marjeyoun",
+      "mapPosition": {
+        "x": 73.2,
+        "y": 182.7
+      },
+      "languages": [
+        "french",
+        "english",
+        "german"
+      ],
+      "children": 1,
+      "armyPage": "hanna-sa%C3%AFd"
+    },
+    {
+      "id": "victor-khoury",
+      "post": "commander",
+      "name": {
+        "en": "Victor Khoury",
+        "ar": "فكتور خوري"
+      },
+      "rank": "general",
+      "startDate": "1977-03-28",
+      "endDate": "1982-12-07",
+      "birthYear": 1929,
+      "town": {
+        "en": "Amchit",
+        "ar": "عمشيت"
+      },
+      "caza": "jbeil",
+      "mapPosition": {
+        "x": 84.9,
+        "y": 73.5
+      },
+      "languages": [
+        "french",
+        "english"
+      ],
+      "children": 3,
+      "armyPage": "victor-khoury"
+    },
+    {
+      "id": "munir-tarabay",
+      "post": "chief",
+      "name": {
+        "en": "Munir Tarabay",
+        "ar": "منير طربيه"
+      },
+      "rank": "major-general-psc",
+      "startDate": "1977-05-03",
+      "endDate": "1983-02-14",
+      "birthYear": 1930,
+      "town": {
+        "en": "Eshbenyeh",
+        "ar": "الشبانيه"
+      },
+      "caza": "baabda",
+      "mapPosition": {
+        "x": 93,
+        "y": 116.5
+      },
+      "languages": [
+        "french",
+        "english",
+        "spanish"
+      ],
+      "children": 3,
+      "armyPage": "munir-tarabay",
+      "degrees": {
+        "en": "B.A. in Law",
+        "ar": "إجازة في الحقوق"
+      }
+    },
+    {
+      "id": "ibrahim-tannous",
+      "post": "commander",
+      "name": {
+        "en": "Ibrahim Tannous",
+        "ar": "إبراهيم طنوس"
+      },
+      "rank": "general",
+      "startDate": "1982-12-08",
+      "endDate": "1984-06-22",
+      "birthYear": 1929,
+      "town": {
+        "en": "Kobbayat",
+        "ar": "القبيات"
+      },
+      "caza": "akkar",
+      "mapPosition": {
+        "x": 160,
+        "y": 18
+      },
+      "languages": [
+        "french",
+        "italian"
+      ],
+      "children": 4,
+      "armyPage": "ibrahim-tannous"
+    },
+    {
+      "id": "nadim-al-hakim",
+      "post": "chief",
+      "name": {
+        "en": "Nadim Al Hakim",
+        "ar": "نديم الحكيم"
+      },
+      "rank": "major-general-psc",
+      "startDate": "1983-02-15",
+      "endDate": "1984-08-22",
+      "birthYear": 1929,
+      "town": {
+        "en": "Ayn El Konneyeh",
+        "ar": "عين قنيه"
+      },
+      "caza": "chouf",
+      "mapPosition": {
+        "x": 79.4,
+        "y": 139.9
+      },
+      "languages": [
+        "french",
+        "english"
+      ],
+      "children": 4,
+      "armyPage": "nadim-al-hakim"
+    },
+    {
+      "id": "michel-aoun",
+      "post": "commander",
+      "name": {
+        "en": "Michel Aoun",
+        "ar": "ميشال عون"
+      },
+      "rank": "general",
+      "startDate": "1984-06-23",
+      "endDate": "1989-11-27",
+      "birthYear": 1933,
+      "town": {
+        "en": "Haret Hreyk",
+        "ar": "حارة حريك"
+      },
+      "caza": "baabda",
+      "mapPosition": {
+        "x": 67.2,
+        "y": 113.4
+      },
+      "languages": [
+        "french",
+        "english",
+        "italian",
+        "spanish"
+      ],
+      "children": 3,
+      "armyPage": "michel-aoun"
+    },
+    {
+      "id": "mahmud-tay-abou-dargham",
+      "post": "chief",
+      "name": {
+        "en": "Mahmud Tay Abou Dargham",
+        "ar": "محمود طي ابو ضرغم"
+      },
+      "rank": "major-general-psc",
+      "startDate": "1984-11-14",
+      "endDate": "1987-06-30",
+      "birthYear": 1927,
+      "town": {
+        "en": "Kfarhim",
+        "ar": "كفرحيم"
+      },
+      "caza": "chouf",
+      "mapPosition": {
+        "x": 68.5,
+        "y": 135.2
+      },
+      "languages": [
+        "french",
+        "english"
+      ],
+      "children": 2,
+      "armyPage": "mahmud-tay-abou-dargham"
+    },
+    {
+      "id": "emile-lahoud",
+      "post": "commander",
+      "name": {
+        "en": "Emile Lahoud",
+        "ar": "إميل لحود"
+      },
+      "rank": "general",
+      "startDate": "1989-11-28",
+      "endDate": "1998-11-23",
+      "birthYear": 1936,
+      "town": {
+        "en": "Beirut",
+        "ar": "بيروت"
+      },
+      "caza": "beirut",
+      "mapPosition": {
+        "x": 66.9,
+        "y": 109.6
+      },
+      "languages": [
+        "french",
+        "english"
+      ],
+      "children": 3,
+      "armyPage": "emile-lahoud"
+    },
+    {
+      "id": "riad-takyyeddine",
+      "post": "chief",
+      "name": {
+        "en": "Riad Takyyeddine",
+        "ar": "رياض تقي الدين"
+      },
+      "rank": "major-general-psc",
+      "startDate": "1991-01-16",
+      "endDate": "1997-06-30",
+      "birthYear": 1938,
+      "town": {
+        "en": "Baaklyn",
+        "ar": "بعقلين"
+      },
+      "caza": "chouf",
+      "mapPosition": {
+        "x": 72.6,
+        "y": 136.3
+      },
+      "languages": [
+        "french",
+        "english",
+        "italian"
+      ],
+      "children": 3,
+      "armyPage": "riad-takyyeddine"
+    },
+    {
+      "id": "samir-el-kadi",
+      "post": "chief",
+      "name": {
+        "en": "Samir El Kadi",
+        "ar": "سمير القاضي"
+      },
+      "rank": "major-general-psc",
+      "startDate": "1997-07-24",
+      "endDate": "2000-06-30",
+      "birthYear": 1941,
+      "town": {
+        "en": "Beirut",
+        "ar": "بيروت"
+      },
+      "caza": "beirut",
+      "mapPosition": {
+        "x": 66.9,
+        "y": 109.6
+      },
+      "languages": [
+        "french",
+        "english",
+        "italian"
+      ],
+      "children": 1,
+      "armyPage": "samir-el-kadi"
+    },
+    {
+      "id": "michel-sleiman",
+      "post": "commander",
+      "name": {
+        "en": "Michel Sleiman",
+        "ar": "ميشال سليمان"
+      },
+      "rank": "general",
+      "startDate": "1998-12-21",
+      "endDate": "2008-05-24",
+      "birthYear": 1948,
+      "town": {
+        "en": "Amchit",
+        "ar": "عمشيت"
+      },
+      "caza": "jbeil",
+      "mapPosition": {
+        "x": 84.9,
+        "y": 73.5
+      },
+      "languages": [
+        "french",
+        "english"
+      ],
+      "children": 3,
+      "armyPage": "michel-sleiman"
+    },
+    {
+      "id": "fadi-abou-chakra",
+      "post": "chief",
+      "name": {
+        "en": "Fadi Abou Chakra",
+        "ar": "فادي ابو شقرا"
+      },
+      "rank": "major-general-psc",
+      "startDate": "2000-07-01",
+      "endDate": "2002-11-01",
+      "birthYear": 1943,
+      "town": {
+        "en": "Amatur",
+        "ar": "عماطور"
+      },
+      "caza": "chouf",
+      "mapPosition": {
+        "x": 79.2,
+        "y": 141
+      },
+      "languages": [
+        "french",
+        "english",
+        "italian"
+      ],
+      "children": 2,
+      "armyPage": "fadi-abou-chakra"
+    },
+    {
+      "id": "ramzi-abou-hamza",
+      "post": "chief",
+      "name": {
+        "en": "Ramzi Abou Hamza",
+        "ar": "رمزي ابو حمزه"
+      },
+      "rank": "major-general-psc",
+      "startDate": "2002-11-01",
+      "endDate": "2005-08-22",
+      "birthYear": 1946,
+      "town": {
+        "en": "El Khraybeh",
+        "ar": "الخريبة"
+      },
+      "caza": "chouf",
+      "mapPosition": {
+        "x": 83.4,
+        "y": 139.8
+      },
+      "languages": [
+        "french",
+        "english"
+      ],
+      "children": 2,
+      "armyPage": "ramzi-abou-hamza"
+    },
+    {
+      "id": "shawki-al-masri",
+      "post": "chief",
+      "name": {
+        "en": "Shawki Al Masri",
+        "ar": "شوقي المصري"
+      },
+      "rank": "major-general-psc",
+      "startDate": "2005-10-05",
+      "endDate": "2011-04-07",
+      "birthYear": 1952,
+      "town": {
+        "en": "Mrayjat",
+        "ar": "المريجات"
+      },
+      "caza": "zahle",
+      "mapPosition": {
+        "x": 105.7,
+        "y": 117.7
+      },
+      "languages": [
+        "french",
+        "english"
+      ],
+      "children": 3,
+      "armyPage": "shawki-al-masri",
+      "degrees": {
+        "en": "B.A. in History; honorary PhD, UHM, Canada",
+        "ar": "إجازة في التاريخ؛ دكتوراه فخرية، UHM، كندا"
+      }
+    },
+    {
+      "id": "jean-kahwagi",
+      "post": "commander",
+      "name": {
+        "en": "Jean Kahwagi",
+        "ar": "جان قهوجي"
+      },
+      "rank": "general",
+      "startDate": "2008-08-29",
+      "endDate": "2017-03-08",
+      "birthYear": 1953,
+      "town": {
+        "en": "Ayn Ebel",
+        "ar": "عين إبل"
+      },
+      "caza": "bint-jbeil",
+      "mapPosition": {
+        "x": 53.5,
+        "y": 209
+      },
+      "languages": [
+        "french",
+        "english",
+        "italian"
+      ],
+      "children": 3,
+      "armyPage": "jean-kahwagi"
+    },
+    {
+      "id": "walid-salman",
+      "post": "chief",
+      "name": {
+        "en": "Walid Salman",
+        "ar": "وليد سلمان"
+      },
+      "rank": "major-general-psc",
+      "startDate": "2011-07-14",
+      "endDate": "2016-09-30",
+      "birthYear": 1954,
+      "town": {
+        "en": "Shoueifat",
+        "ar": "الشويفات"
+      },
+      "caza": "aley",
+      "mapPosition": {
+        "x": 68.4,
+        "y": 120.5
+      },
+      "languages": [
+        "french",
+        "english",
+        "italian"
+      ],
+      "children": 3,
+      "armyPage": "walid-salman",
+      "degrees": {
+        "en": "Academic degree in History",
+        "ar": "شهادة جامعية في التاريخ"
+      }
+    },
+    {
+      "id": "hatem-mallak",
+      "post": "chief",
+      "name": {
+        "en": "Hatem Mallak",
+        "ar": "حاتم ملّاك"
+      },
+      "rank": "major-general-psc",
+      "startDate": "2016-10-01",
+      "endDate": "2018-10-15",
+      "birthYear": 1959,
+      "town": {
+        "en": "Haret Jandal",
+        "ar": "حارة جندل"
+      },
+      "caza": "chouf",
+      "mapPosition": {
+        "x": 78.6,
+        "y": 142.9
+      },
+      "languages": [
+        "french",
+        "english"
+      ],
+      "children": 3,
+      "armyPage": "hatem-mallak",
+      "degrees": {
+        "en": "Academic degree in Military Science; Lebanese Baccalaureate, Mathematics",
+        "ar": "شهادة جامعية في العلوم العسكرية؛ البكالوريا اللبنانية، فرع الرياضيات"
+      }
+    },
+    {
+      "id": "joseph-aoun",
+      "post": "commander",
+      "name": {
+        "en": "Joseph Aoun",
+        "ar": "جوزاف عون"
+      },
+      "rank": "general",
+      "startDate": "2017-03-08",
+      "endDate": "2025-01-09",
+      "birthYear": 1964,
+      "town": {
+        "en": "Sin el Fil",
+        "ar": "سن الفيل"
+      },
+      "caza": "matn",
+      "mapPosition": {
+        "x": 71,
+        "y": 110
+      },
+      "languages": [
+        "french",
+        "english"
+      ],
+      "children": 2,
+      "armyPage": "joseph-aoun",
+      "degrees": {
+        "en": "B.A. in Political Science, International Affairs; B.A. in Military Science",
+        "ar": "إجازة في العلوم السياسية، الشؤون الدولية؛ إجازة في العلوم العسكرية"
+      }
+    },
+    {
+      "id": "amin-el-erem",
+      "post": "chief",
+      "name": {
+        "en": "Amin El Erem",
+        "ar": "امين العرم"
+      },
+      "rank": "major-general-psc",
+      "startDate": "2019-04-04",
+      "endDate": "2022-12-25",
+      "birthYear": 1963,
+      "town": {
+        "en": "Zqaq el Blat, Beirut",
+        "ar": "زقاق البلاط"
+      },
+      "caza": "beirut",
+      "mapPosition": {
+        "x": 66.3,
+        "y": 109.6
+      },
+      "languages": [
+        "french",
+        "english"
+      ],
+      "children": 3,
+      "armyPage": "amin-el-erem",
+      "degrees": {
+        "en": "Academic degree in Military Science; Lebanese Baccalaureate, Mathematics",
+        "ar": "شهادة جامعية في العلوم العسكرية؛ البكالوريا اللبنانية، فرع الرياضيات"
+      }
+    },
+    {
+      "id": "hassan-audi",
+      "post": "chief",
+      "name": {
+        "en": "Hassan Audi",
+        "ar": "حسان عوده"
+      },
+      "rank": "major-general-psc",
+      "startDate": "2024-02-08",
+      "endDate": null,
+      "birthYear": 1968,
+      "town": {
+        "en": "Bater El Chouf",
+        "ar": "باتر"
+      },
+      "caza": "chouf",
+      "mapPosition": {
+        "x": 80.5,
+        "y": 145.4
+      },
+      "languages": [
+        "french",
+        "english",
+        "italian"
+      ],
+      "children": 3,
+      "armyPage": "hassan-audi",
+      "degrees": {
+        "en": "Bachelor's in Military Sciences; Master's in Diplomacy and International Security; PhD in Political Science (Arabic page)",
+        "ar": "إجازة في العلوم العسكرية؛ ماجستير في الدبلوماسية والأمن الدولي؛ دكتوراه في العلوم السياسية (بحسب الصفحة العربية)"
+      }
+    },
+    {
+      "id": "rodolphe-haykal",
+      "post": "commander",
+      "name": {
+        "en": "Rodolphe Haykal",
+        "ar": "رودولف هيكل"
+      },
+      "rank": "general",
+      "startDate": "2025-03-13",
+      "endDate": null,
+      "birthYear": 1969,
+      "town": {
+        "en": "Beirut",
+        "ar": "بيروت"
+      },
+      "caza": "beirut",
+      "mapPosition": {
+        "x": 66.9,
+        "y": 109.6
+      },
+      "languages": [
+        "french",
+        "english"
+      ],
+      "children": 2,
+      "armyPage": "rodolphe-haykal",
+      "degrees": {
+        "en": "University degree in Military Sciences; Executive Diploma in Strategic and Defence Studies; Lebanese Baccalaureate, Mathematics",
+        "ar": "شهادة جامعية في العلوم العسكرية؛ دبلوم تنفيذي في الدراسات الاستراتيجية والدفاعية؛ البكالوريا اللبنانية، فرع الرياضيات"
+      },
+      "registeredIn": {
+        "en": "Aaqtanit, Sidon",
+        "ar": "عقتنيت، صيدا"
+      }
+    }
+  ]
+}

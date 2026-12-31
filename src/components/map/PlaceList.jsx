@@ -41,13 +41,13 @@ function OfficerRows({ place }) {
   return (
     <>
       <h3 className="place-list__title">{title}</h3>
-      <small>{t.officersHere}</small>
+      <small>{t('officersHere')}</small>
       <div className="place-list__rows">
         {NEWEST_FIRST.filter((officer) => isInPlace(officer, place)).map((officer) => (
           <PlaceListRow
             key={officer.id}
             title={officer.name}
-            value={t.yearsShort(officer.yearsServedLabel)}
+            value={t('yearsShort', { years: officer.yearsServedLabel })}
             note={officer.town}
             valueNote={officer.postLabel}
             governorate={officer.governorate}
@@ -75,15 +75,18 @@ function AreaRows({ governorate, officers, onPlaceChange, hoveredArea, onAreaHov
         (listsCazas ? officer.caza : officer.governorate) === area,
     ).length;
     const chiefs = counts.get(area) - commanders;
-    return t.postsBreakdown(commanders, chiefs);
+    return t('postsBreakdown', {
+      commanders: t('commanderCount', { count: commanders }),
+      chiefs: t('chiefCount', { count: chiefs }),
+    });
   }
 
   return (
     <>
       <h3 className="place-list__title">
-        {listsCazas ? t.cazasOf(GOVERNORATES[governorate].name) : t.governorates}
+        {listsCazas ? t('cazasOf', { governorate: GOVERNORATES[governorate].name }) : t('governorates')}
       </h3>
-      <small>{t.officersFromEach(listsCazas)}</small>
+      <small>{t(listsCazas ? 'officersFromEachCaza' : 'officersFromEachGovernorate')}</small>
       <div className="place-list__rows">
         {areas.map(([area, count]) => (
           <PlaceListRow

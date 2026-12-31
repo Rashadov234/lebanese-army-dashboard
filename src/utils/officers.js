@@ -1,92 +1,75 @@
-import { OFFICER_RECORDS } from '../data/officers.js';
+import OFFICER_DATA from '../data/officers.json';
 import { CAZAS, cazaLabel } from '../data/places.js';
-import { LANG, pick, t } from '../i18n.js';
+import PLACES from '../data/places.json';
+import TERMS from '../data/terms.json';
+import { OTHER_LANG, localize, localizeOther, t } from '../i18n.js';
 import { formatDate, toDecimalYear, yearsBetween } from './dates.js';
 
-/** Time served by officers still in post is counted up to this date. */
-const COUNTED_UNTIL = '2026-12-01';
+/** Where the records come from: official list pages and the base of each profile address. */
+export const SOURCE = OFFICER_DATA.source;
 
-export const FIRST_YEAR = 1945;
+/** Time served by officers still in post is counted up to this date. */
+const COUNTED_UNTIL = OFFICER_DATA.countedUntil;
+
+export const FIRST_YEAR = Number(OFFICER_DATA.officers[0].startDate.slice(0, 4));
 export const LAST_MOMENT = toDecimalYear(COUNTED_UNTIL);
 
-export const POSTS = {
-  commander: {
-    label: pick('Army commander', 'قائد الجيش'),
-    plural: pick('Army commanders', 'قادة الجيش'),
-  },
-  chief: {
-    label: pick('Chief of staff', 'رئيس الأركان'),
-    plural: pick('Chiefs of staff', 'رؤساء الأركان'),
-  },
-};
-
-const ARABIC_RANKS = {
-  General: 'عماد',
-  'Major General': 'لواء',
-  'Major General P.S.C': 'لواء ركن',
-  'Brigadier General': 'عميد',
-};
-
-const ARABIC_LANGUAGES = {
-  English: 'الإنكليزية',
-  French: 'الفرنسية',
-  German: 'الألمانية',
-  Italian: 'الإيطالية',
-  Spanish: 'الإسبانية',
-};
+/** The two posts, from terms.json: { commander: { label, plural }, chief: {…} }. */
+export const POSTS = Object.fromEntries(
+  Object.entries(TERMS.posts).map(([post, { label, plural }]) => [
+    post,
+    { label: localize(label), plural: localize(plural) },
+  ]),
+);
 
 /** Shorter overlaps, in years (about a week), are only handover days. */
 const MIN_SHARED_YEARS = 0.02;
 
-const governorateByCaza = Object.fromEntries(
-  CAZAS.map((caza) => [caza.name, caza.governorate]),
-);
+const governorateByCaza = Object.fromEntries(CAZAS.map((caza) => [caza.id, caza.governorate]));
 
+/**
+ * First letters of the first and last words. The last word loses the locale's
+ * initialsIgnorePrefix (the Arabic article), and a zero-width non-joiner keeps
+ * Arabic letters from joining into one shape.
+ */
 function getInitials(name) {
   const words = name.split(' ');
-  return (words[0][0] + words.at(-1)[0]).toUpperCase();
+  const last = words.at(-1).replace(new RegExp(`^${t('initialsIgnorePrefix')}`), '');
+  return `${words[0][0]}\u200c${last[0]}`.toUpperCase();
 }
 
 /**
- * First letters of the first and last Arabic words, leaving out the article "ال".
- * A zero-width non-joiner keeps the two letters from joining into one shape.
+ * The records of officers.json plus everything the page works out from them.
+ * Text fields are in the page's language; otherName and otherTown are in the
+ * other one (otherLang), and searchText holds both, for the roster search.
  */
-function getArabicInitials(name) {
-  const words = name.split(' ');
-  const last = words.at(-1).replace(/^ال/, '');
-  return `${words[0][0]}\u200c${last[0]}`;
-}
-
-/**
- * The published records plus everything the page works out from them.
- * name, town, rank, languages, degrees and registeredIn are in the page's language;
- * otherName and otherTown are in the other language, with otherLang for their lang attribute.
- * nameEnglish and townEnglish keep the original spelling, for searching.
- */
-export const OFFICERS = OFFICER_RECORDS.map((record) => {
+export const OFFICERS = OFFICER_DATA.officers.map((record) => {
   const lastDate = record.endDate ?? COUNTED_UNTIL;
   const yearsServed = yearsBetween(record.startDate, lastDate);
-  const inArabic = LANG === 'ar';
+  const name = localize(record.name);
+  const governorate = governorateByCaza[record.caza];
 
   return {
     ...record,
-    name: inArabic ? record.nameArabic : record.name,
-    nameEnglish: record.name,
-    otherName: inArabic ? record.name : record.nameArabic,
-    town: inArabic ? record.townArabic : record.town,
-    townEnglish: record.town,
-    otherTown: inArabic ? record.town : record.townArabic,
-    otherLang: inArabic ? 'en' : 'ar',
-    rank: inArabic ? ARABIC_RANKS[record.rank] : record.rank,
-    rankEnglish: record.rank,
-    languages: inArabic
-      ? record.languages.map((language) => ARABIC_LANGUAGES[language])
-      : record.languages,
-    degrees: inArabic ? record.degreesArabic : record.degrees,
-    registeredIn: inArabic ? record.registeredInArabic : record.registeredIn,
+    name,
+    otherName: localizeOther(record.name),
+    town: localize(record.town),
+    otherTown: localizeOther(record.town),
+    otherLang: OTHER_LANG,
+    rank: localize(TERMS.ranks[record.rank]),
+    languages: record.languages.map((language) => localize(TERMS.languages[language])),
+    degrees: localize(record.degrees),
+    registeredIn: localize(record.registeredIn),
     cazaLabel: cazaLabel(record.caza),
-    governorate: governorateByCaza[record.caza],
-    initials: inArabic ? getArabicInitials(record.nameArabic) : getInitials(record.name),
+    governorate,
+    searchText: [
+      ...Object.values(record.name),
+      ...Object.values(record.town),
+      ...Object.values(TERMS.ranks[record.rank]),
+      ...Object.values(PLACES.cazas.find((caza) => caza.id === record.caza).name),
+      ...Object.values(PLACES.governorates[governorate].name),
+    ].join(' '),
+    initials: getInitials(name),
     postLabel: POSTS[record.post].label,
     startMoment: toDecimalYear(record.startDate),
     endMoment: toDecimalYear(lastDate),
@@ -120,11 +103,12 @@ export function getCounterparts(officer) {
 
 /** '1958–1959', or '2025 → serving'. */
 export function formatTermYears({ startDate, endDate }) {
-  return t.termYears(startDate.slice(0, 4), endDate?.slice(0, 4));
+  const start = startDate.slice(0, 4);
+  return endDate ? t('termYears', { start, end: endDate.slice(0, 4) }) : t('termServing', { start });
 }
 
 export function formatEndDate({ endDate }) {
-  return endDate ? formatDate(endDate) : t.servingCapital;
+  return endDate ? formatDate(endDate) : t('serving');
 }
 
 export function countBy(officers, getKey) {

@@ -85,7 +85,7 @@ export default function ProfileDialog({ officer, origin, onOfficerChange, onClos
         <button
           type="button"
           className="profile-dialog__close"
-          aria-label={t.close}
+          aria-label={t('close')}
           onClick={() => dialogRef.current.close()}
         >
           ×

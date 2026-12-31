@@ -30,7 +30,7 @@ export default function RosterCards({ ref, officers }) {
       ))}
 
       {officers.length === 0 && (
-        <p className="roster-cards__empty">{t.noMatch}</p>
+        <p className="roster-cards__empty">{t('noMatch')}</p>
       )}
     </div>
   );

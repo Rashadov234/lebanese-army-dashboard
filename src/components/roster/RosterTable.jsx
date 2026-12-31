@@ -38,7 +38,7 @@ export default function RosterTable({ ref, officers, sort, onSort }) {
 
         {officers.length === 0 && (
           <tr>
-            <td colSpan={COLUMNS.length}>{t.noMatch}</td>
+            <td colSpan={COLUMNS.length}>{t('noMatch')}</td>
           </tr>
         )}
       </tbody>

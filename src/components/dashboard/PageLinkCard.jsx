@@ -15,7 +15,7 @@ export default function PageLinkCard({ title, text, color, onClick }) {
         <b className="page-link-card__title">{title}</b>
         {text}
       </span>
-      <span className="page-link-card__action">{t.openPage}</span>
+      <span className="page-link-card__action">{t('openPage')}</span>
     </button>
   );
 }

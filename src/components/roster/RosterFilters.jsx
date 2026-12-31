@@ -3,9 +3,9 @@ import { FILTER_OPTIONS } from './rosterQuery.js';
 import './RosterFilters.css';
 
 const MENUS = [
-  { key: 'post', label: t.post },
-  { key: 'caza', label: t.caza },
-  { key: 'decade', label: t.tookPostIn },
+  { key: 'post', label: t('post') },
+  { key: 'caza', label: t('caza') },
+  { key: 'decade', label: t('tookPostIn') },
 ];
 
 export default function RosterFilters({ filters, onChange, onReset }) {
@@ -14,10 +14,10 @@ export default function RosterFilters({ filters, onChange, onReset }) {
   return (
     <div className="roster-filters">
       <label className="roster-filters__field roster-filters__field--search">
-        {t.search}
+        {t('search')}
         <input
           type="search"
-          placeholder={t.searchPlaceholder}
+          placeholder={t('searchPlaceholder')}
           value={filters.search}
           onChange={update('search')}
         />
@@ -27,7 +27,7 @@ export default function RosterFilters({ filters, onChange, onReset }) {
         <label key={key} className="roster-filters__field">
           {label}
           <select value={filters[key]} onChange={update(key)}>
-            <option value="">{t.all}</option>
+            <option value="">{t('all')}</option>
             {FILTER_OPTIONS[key].map(({ value, label: optionLabel, count }) => (
               <option key={value} value={value}>
                 {`${optionLabel} (${count})`}
@@ -38,7 +38,7 @@ export default function RosterFilters({ filters, onChange, onReset }) {
       ))}
 
       <button type="button" className="pill" onClick={onReset}>
-        {t.reset}
+        {t('reset')}
       </button>
     </div>
   );

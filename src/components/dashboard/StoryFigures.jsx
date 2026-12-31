@@ -16,7 +16,7 @@ export default function StoryFigures({ onNavigate, onShowOnMap }) {
 
   return (
     <section>
-      <h2>{t.storyTitle}</h2>
+      <h2>{t('storyTitle')}</h2>
       <div className="story-figures__grid">
         {STORY_FIGURES.map(({ opens, ...figure }, index) => (
           <FigureCard

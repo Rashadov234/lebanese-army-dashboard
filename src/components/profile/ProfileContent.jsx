@@ -1,14 +1,14 @@
 import { GOVERNORATES } from '../../data/places.js';
-import { IS_RTL, t } from '../../i18n.js';
+import { t } from '../../i18n.js';
 import { formatDate } from '../../utils/dates.js';
-import { formatEndDate, getCounterparts, getNeighbour } from '../../utils/officers.js';
+import { SOURCE, formatEndDate, getCounterparts, getNeighbour } from '../../utils/officers.js';
 import OfficerBadge from '../shared/OfficerBadge.jsx';
 import ProfileTimeline from './ProfileTimeline.jsx';
 import './ProfileContent.css';
 
 function describeCaza({ cazaLabel, governorate }) {
   const governorateName = GOVERNORATES[governorate].name;
-  const comma = IS_RTL ? '،' : ',';
+  const comma = t('comma');
   // Beirut and Akkar are both a caza and a governorate.
   return cazaLabel === governorateName ? cazaLabel : `${cazaLabel}${comma} ${governorateName}`;
 }
@@ -35,57 +35,57 @@ export default function ProfileContent({ officer, onShowOfficer }) {
 
       <div className="profile__figures">
         <Figure
-          value={t.years(officer.yearsServedLabel)}
-          label={isServing ? t.soFarServing : t.inThePost}
+          value={t('years', { years: officer.yearsServedLabel })}
+          label={isServing ? t('soFarServing') : t('inThePost')}
         />
-        <Figure value={formatDate(officer.startDate)} label={t.tookThePost} />
+        <Figure value={formatDate(officer.startDate)} label={t('tookThePost')} />
         <Figure
           value={formatEndDate(officer)}
-          label={isServing ? t.noEndDate : t.leftThePost}
+          label={isServing ? t('noEndDate') : t('leftThePost')}
         />
       </div>
 
       <ProfileTimeline officer={officer} />
 
       <dl className="profile__details">
-        <dt>{t.born}</dt>
+        <dt>{t('born')}</dt>
         <dd>
           {officer.birthYear}
-          {IS_RTL ? '،' : ','} {officer.town}{' '}
+          {t('comma')} {officer.town}{' '}
           <span lang={officer.otherLang}>{officer.otherTown}</span>
         </dd>
-        <dt>{t.caza}</dt>
+        <dt>{t('caza')}</dt>
         <dd>{describeCaza(officer)}</dd>
         {officer.registeredIn && (
           <>
-            <dt>{t.registered}</dt>
+            <dt>{t('registered')}</dt>
             <dd>{officer.registeredIn}</dd>
           </>
         )}
-        <dt>{t.languages}</dt>
-        <dd>{officer.languages.join(IS_RTL ? '، ' : ', ')}</dd>
+        <dt>{t('languages')}</dt>
+        <dd>{officer.languages.join(t('listSeparator'))}</dd>
         {officer.degrees && (
           <>
-            <dt>{t.degrees}</dt>
+            <dt>{t('degrees')}</dt>
             <dd>{officer.degrees}</dd>
           </>
         )}
-        <dt>{t.family}</dt>
-        <dd>{t.married(officer.children)}</dd>
+        <dt>{t('family')}</dt>
+        <dd>{t('married', { children: t('children', { count: officer.children }) })}</dd>
       </dl>
 
       <Counterparts officer={officer} onShowOfficer={onShowOfficer} />
 
       <div className="profile__row profile__row--footer">
-        <a href={`https://www.lebarmy.gov.lb/en/content/${officer.armyPage}`}>
-          {t.armySiteLink}
+        <a href={SOURCE.profileUrlBase + officer.armyPage}>
+          {t('armySiteLink')}
         </a>
         <span className="profile__row">
           <StepButton officer={officer} step={-1} onShowOfficer={onShowOfficer}>
-            {t.previous}
+            {t('previous')}
           </StepButton>
           <StepButton officer={officer} step={1} onShowOfficer={onShowOfficer}>
-            {t.nextOfficer}
+            {t('nextOfficer')}
           </StepButton>
         </span>
       </div>
@@ -108,7 +108,7 @@ function Counterparts({ officer, onShowOfficer }) {
 
   return (
     <div className="profile__row">
-      <span>{officer.post === 'commander' ? t.hisChiefs : t.servedUnder}</span>
+      <span>{officer.post === 'commander' ? t('hisChiefs') : t('servedUnder')}</span>
       {counterparts.map((other) => (
         <button
           key={other.id}
@@ -117,10 +117,10 @@ function Counterparts({ officer, onShowOfficer }) {
           onClick={() => onShowOfficer(other)}
         >
           {/* Toufic Salem briefly held both posts. */}
-          {other.name === officer.name ? t.himself : other.name}
+          {other.name === officer.name ? t('himself') : other.name}
         </button>
       ))}
-      {counterparts.length === 0 && <b>{t.noOverlap}</b>}
+      {counterparts.length === 0 && <b>{t('noOverlap')}</b>}
     </div>
   );
 }

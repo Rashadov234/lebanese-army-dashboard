@@ -1,21 +1,20 @@
 import { useState } from 'react';
-import { t } from '../../i18n.js';
+import { hasText, t } from '../../i18n.js';
 import LebanonMap from './LebanonMap.jsx';
 import MapBreadcrumb from './MapBreadcrumb.jsx';
 import PlaceList from './PlaceList.jsx';
 import './OriginSection.css';
 
+/**
+ * The note under the map, from mapNotes in the locale: "all" for the whole country,
+ * then "caza:<id>" or "governorate:<id>" if there is one for the place shown, else "default".
+ */
 function getMapNote({ governorate, caza }) {
-  if (!governorate) {
-    return t.noteAll;
-  }
-  if (caza === 'Chouf') {
-    return t.noteChouf;
-  }
-  if (governorate === 'beirut') {
-    return t.noteBeirut;
-  }
-  return t.noteDefault;
+  if (!governorate) return t('mapNotes.all');
+  const key = [`caza:${caza}`, `governorate:${governorate}`]
+    .map((name) => `mapNotes.${name}`)
+    .find(hasText);
+  return t(key ?? 'mapNotes.default');
 }
 
 /** The birthplace map and, beside it, the list of places or officers it shows. */
@@ -31,8 +30,8 @@ export default function OriginSection({ ref, place, onPlaceChange }) {
 
   return (
     <section ref={ref}>
-      <h2>{t.mapTitle}</h2>
-      <p>{t.mapIntro}</p>
+      <h2>{t('mapTitle')}</h2>
+      <p>{t('mapIntro')}</p>
 
       <div className="origin__columns">
         <div className="card">

@@ -37,7 +37,7 @@ export default function ProfileTimeline({ officer }) {
       ))}
       <div className="profile-timeline__axis">
         <span>1945</span>
-        <span>{t.profileAxis}</span>
+        <span>{t('profileAxis')}</span>
         <span>2026</span>
       </div>
     </div>

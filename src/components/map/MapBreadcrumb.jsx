@@ -9,7 +9,7 @@ export default function MapBreadcrumb({ place, onPlaceChange }) {
   if (!governorate) {
     return (
       <div className="map-breadcrumb">
-        <b>{t.lebanon}</b>
+        <b>{t('lebanon')}</b>
       </div>
     );
   }
@@ -19,15 +19,15 @@ export default function MapBreadcrumb({ place, onPlaceChange }) {
   return (
     <div className="map-breadcrumb">
       <button type="button" onClick={() => onPlaceChange({})}>
-        {t.lebanon}
+        {t('lebanon')}
       </button>
-      {t.breadcrumbSeparator}
+      {t('breadcrumbSeparator')}
       {caza ? (
         <>
           <button type="button" onClick={() => onPlaceChange({ governorate })}>
             {governorateName}
           </button>
-          {t.breadcrumbSeparator}
+          {t('breadcrumbSeparator')}
           <b>{cazaLabel(caza)}</b>
         </>
       ) : (

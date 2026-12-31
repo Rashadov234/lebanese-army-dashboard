@@ -5,7 +5,7 @@ import './KeyFigures.css';
 
 export default function KeyFigures() {
   return (
-    <section className="key-figures" aria-label={t.keyFigures}>
+    <section className="key-figures" aria-label={t('keyFigures')}>
       <div className="key-figures__grid">
         {KEY_FIGURES.map((figure, index) => (
           <FigureCard key={figure.label} {...figure} color={CARD_COLORS[index]} />

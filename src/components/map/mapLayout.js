@@ -10,19 +10,9 @@ const MAX_HEIGHT = 600;
 const MAX_SCALE = 20;
 const BADGE_RADIUS = 18;
 
-/** Where each governorate's label sits, beside its area, in map coordinates. */
-export const GOVERNORATE_LABEL_POSITIONS = {
-  akkar: { x: 97, y: 13 },
-  'mount-lebanon': { x: 48, y: 86 },
-  beirut: { x: 42, y: 109 },
-  bekaa: { x: 138, y: 137 },
-  'south-lebanon': { x: 14, y: 184 },
-  nabatieh: { x: 104, y: 192 },
-};
-
 const cazaPoints = Object.fromEntries(
-  CAZAS.map(({ name, outline }) => [
-    name,
+  CAZAS.map(({ id, outline }) => [
+    id,
     outline.split(' ').map((point) => {
       const [x, y] = point.split(',').map(Number);
       return { x, y };
@@ -48,9 +38,9 @@ export function isInPlace({ governorate, caza }, place) {
 
 /** The view that centres the place shown and fills the map with it. */
 export function getMapView(place, { width, height }) {
-  const points = CAZAS.filter(({ name, governorate }) =>
-    isInPlace({ governorate, caza: name }, place),
-  ).flatMap(({ name }) => cazaPoints[name]);
+  const points = CAZAS.filter(({ id, governorate }) =>
+    isInPlace({ governorate, caza: id }, place),
+  ).flatMap(({ id }) => cazaPoints[id]);
 
   const xs = points.map((point) => point.x);
   const ys = points.map((point) => point.y);
@@ -78,8 +68,8 @@ export function toPixels({ x, y }, view) {
 }
 
 /** A caza's label goes 40px to the right of its area, at its average height. */
-export function getCazaLabelPosition(cazaName, view) {
-  const points = cazaPoints[cazaName];
+export function getCazaLabelPosition(cazaId, view) {
+  const points = cazaPoints[cazaId];
   const right = Math.max(...points.map((point) => point.x));
   const averageY = points.reduce((sum, point) => sum + point.y, 0) / points.length;
   const position = toPixels({ x: right, y: averageY }, view);

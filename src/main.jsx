@@ -13,8 +13,8 @@ if (!HAS_LANGUAGE_IN_PATH) {
 
 document.documentElement.lang = LANG;
 document.documentElement.dir = IS_RTL ? 'rtl' : 'ltr';
-document.title = t.pageTitle;
-document.querySelector('meta[name="description"]').content = t.pageDescription;
+document.title = t('pageTitle');
+document.querySelector('meta[name="description"]').content = t('pageDescription');
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

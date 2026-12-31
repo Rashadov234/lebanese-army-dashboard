@@ -15,11 +15,11 @@ export default function TimelinePage({ hidden, onBack }) {
   return (
     <SubPage hidden={hidden} onBack={onBack}>
       <h2 ref={headingRef} tabIndex={-1}>
-        {t.timeServed}
+        {t('timeServed')}
       </h2>
-      <p>{t.timelineIntro}</p>
+      <p>{t('timelineIntro')}</p>
 
-      <div className="timeline-page__posts" role="group" aria-label={t.post}>
+      <div className="timeline-page__posts" role="group" aria-label={t('post')}>
         {Object.entries(POSTS).map(([key, { plural }]) => (
           <button
             key={key}
@@ -31,7 +31,7 @@ export default function TimelinePage({ hidden, onBack }) {
             {plural}
           </button>
         ))}
-        <span>{t.officers(officers.length)}</span>
+        <span>{t('officers', { count: officers.length })}</span>
       </div>
 
       <TimelineChart officers={officers} />

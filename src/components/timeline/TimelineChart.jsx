@@ -1,18 +1,14 @@
 import { GOVERNORATES } from '../../data/places.js';
-import { FIRST_YEAR } from '../../utils/officers.js';
+import { FIRST_YEAR, OFFICERS, countBy } from '../../utils/officers.js';
 import { t } from '../../i18n.js';
 import TimelineRow from './TimelineRow.jsx';
 import { DECADES, toPercent } from './timelineScale.js';
 import './TimelineChart.css';
 
-const LEGEND_GOVERNORATES = [
-  'mount-lebanon',
-  'beirut',
-  'bekaa',
-  'south-lebanon',
-  'nabatieh',
-  'akkar',
-];
+/** Governorates that have officers, the most represented first. */
+const LEGEND_GOVERNORATES = [...countBy(OFFICERS, (officer) => officer.governorate)]
+  .sort(([, countA], [, countB]) => countB - countA)
+  .map(([governorate]) => governorate);
 
 export default function TimelineChart({ officers }) {
   return (
@@ -37,7 +33,7 @@ export default function TimelineChart({ officers }) {
       ))}
 
       <div className="timeline-legend">
-        {t.bornIn}{' '}
+        {t('bornIn')}{' '}
         {LEGEND_GOVERNORATES.map((governorate) => (
           <span key={governorate} className="timeline-legend__item">
             <span

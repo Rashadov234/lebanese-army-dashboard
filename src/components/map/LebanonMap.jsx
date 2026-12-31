@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { CAZAS, GOVERNORATES, cazaLabel } from '../../data/places.js';
+import { CAZAS, GOVERNORATES } from '../../data/places.js';
 import useElementWidth from '../../hooks/useElementWidth.js';
 import { t } from '../../i18n.js';
 import { OFFICERS, countBy } from '../../utils/officers.js';
@@ -7,7 +7,6 @@ import { useOpenProfile } from '../profile/ProfileContext.js';
 import MapBadge from './MapBadge.jsx';
 import MapLabel from './MapLabel.jsx';
 import {
-  GOVERNORATE_LABEL_POSITIONS,
   getBadgeScale,
   getCazaLabelPosition,
   getMapSize,
@@ -28,9 +27,10 @@ function getLabels(place, view, width) {
   if (place.caza) return [];
 
   if (!place.governorate) {
-    return Object.entries(GOVERNORATE_LABEL_POSITIONS).map(([governorate, position]) => {
+    const labelled = Object.entries(GOVERNORATES).filter(([, { labelPosition }]) => labelPosition);
+    return labelled.map(([governorate, { labelPosition: position }]) => {
       const shortenName = isNarrow(width) && governorate === 'south-lebanon';
-      const name = shortenName ? t.southShort : GOVERNORATES[governorate].name;
+      const name = shortenName ? t('southShort') : GOVERNORATES[governorate].name;
       return {
         area: governorate,
         text: `${name} ${officersByGovernorate.get(governorate)}`,
@@ -43,16 +43,16 @@ function getLabels(place, view, width) {
 
   const { governorate } = place;
   const cazasWithOfficers = CAZAS.filter(
-    (caza) => caza.governorate === governorate && officersByCaza.has(caza.name),
+    (caza) => caza.governorate === governorate && officersByCaza.has(caza.id),
   );
   if (cazasWithOfficers.length === 1) return [];
 
-  return cazasWithOfficers.map(({ name }) => ({
-    area: name,
-    text: `${cazaLabel(name)} ${officersByCaza.get(name)}`,
+  return cazasWithOfficers.map(({ id, name }) => ({
+    area: id,
+    text: `${name} ${officersByCaza.get(id)}`,
     governorate,
-    position: getCazaLabelPosition(name, view),
-    opens: { governorate, caza: name },
+    position: getCazaLabelPosition(id, view),
+    opens: { governorate, caza: id },
   }));
 }
 
@@ -71,22 +71,22 @@ export default function LebanonMap({ place, onPlaceChange, hoveredArea, onAreaHo
   }, [place, width]);
 
   /** The first click opens the governorate, the next one the caza. */
-  function openArea({ name, governorate }) {
+  function openArea({ id, governorate }) {
     const isGovernorateOpen = place.governorate === governorate;
-    const opensCaza = isGovernorateOpen && officersByCaza.has(name);
-    onPlaceChange(opensCaza ? { governorate, caza: name } : { governorate });
+    const opensCaza = isGovernorateOpen && officersByCaza.has(id);
+    onPlaceChange(opensCaza ? { governorate, caza: id } : { governorate });
   }
 
-  function isHighlighted({ name, governorate }) {
+  function isHighlighted({ id, governorate }) {
     if (!hoveredArea) return false;
     if (!place.governorate) return hoveredArea.name === governorate;
-    return place.governorate === governorate && hoveredArea.name === name;
+    return place.governorate === governorate && hoveredArea.name === id;
   }
 
   function renderCaza(caza) {
     const officerCount = officersByGovernorate.get(caza.governorate) ?? 0;
     const governorateName = GOVERNORATES[caza.governorate].name;
-    const isInsidePlace = isInPlace({ governorate: caza.governorate, caza: caza.name }, place);
+    const isInsidePlace = isInPlace({ governorate: caza.governorate, caza: caza.id }, place);
 
     const classNames = ['lebanon-map__caza'];
     if (officerCount) classNames.push('lebanon-map__caza--clickable');
@@ -97,7 +97,7 @@ export default function LebanonMap({ place, onPlaceChange, hoveredArea, onAreaHo
       onClick: () => openArea(caza),
       onMouseEnter: () =>
         onAreaHover({
-          name: place.governorate ? caza.name : caza.governorate,
+          name: place.governorate ? caza.id : caza.governorate,
           source: 'map',
         }),
       onMouseLeave: () => onAreaHover(null),
@@ -105,13 +105,13 @@ export default function LebanonMap({ place, onPlaceChange, hoveredArea, onAreaHo
 
     return (
       <polygon
-        key={caza.name}
+        key={caza.id}
         className={classNames.join(' ')}
         points={caza.outline}
         style={{ fill: `var(--region-${officerCount ? caza.governorate : 'none'})` }}
         {...pointerHandlers}
       >
-        <title>{`${governorateName}: ${t.areaOfficers(officerCount)}`}</title>
+        <title>{`${governorateName}: ${t('areaOfficers', { count: officerCount })}`}</title>
       </polygon>
     );
   }
@@ -123,7 +123,7 @@ export default function LebanonMap({ place, onPlaceChange, hoveredArea, onAreaHo
       ref={svgRef}
       className="lebanon-map"
       role="group"
-      aria-label={t.mapLabel}
+      aria-label={t('mapLabel')}
       viewBox={`0 0 ${size.width} ${size.height}`}
       style={{ height: size.height }}
     >

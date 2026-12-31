@@ -7,7 +7,7 @@ export default function SubPage({ hidden, onBack, children }) {
     <section className="sub-page" hidden={hidden}>
       <div className="sub-page__back">
         <button type="button" className="pill" onClick={onBack}>
-          {t.backToDashboard}
+          {t('backToDashboard')}
         </button>
       </div>
       {children}

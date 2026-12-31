@@ -30,7 +30,7 @@ export default function App() {
             event.currentTarget.href = otherLanguageHref();
           }}
         >
-          {t.switchLanguage}
+          {t('switchLanguage')}
         </a>
       </div>
       <DashboardPage hidden={page !== 'dashboard'} onNavigate={goTo} />
