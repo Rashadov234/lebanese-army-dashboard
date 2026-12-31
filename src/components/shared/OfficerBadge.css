@@ -1,0 +1,17 @@
+.officer-badge {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.officer-badge--commander {
+  border-radius: 50%;
+}
+
+.officer-badge--chief {
+  border-radius: 15px;
+}

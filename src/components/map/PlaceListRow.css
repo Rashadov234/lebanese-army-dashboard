@@ -1,0 +1,42 @@
+.place-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 3px 12px;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  line-height: 1.35;
+  text-align: start;
+}
+
+.place-row:hover,
+.place-row--highlighted {
+  background: var(--soft);
+}
+
+.place-row small {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.place-row__value {
+  text-align: end;
+}
+
+.place-row__track {
+  grid-column: 1 / -1;
+  height: 7px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: var(--tint);
+}
+
+.place-row__bar {
+  display: block;
+  height: 100%;
+  border-radius: 9px;
+  transform-origin: left;
+  animation: grow 0.7s both;
+}

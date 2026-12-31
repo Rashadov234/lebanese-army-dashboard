@@ -1,0 +1,53 @@
+/* The axis uses the same two columns as .timeline-row, so years and bars line up. */
+.timeline-axis {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  height: 26px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.timeline-axis__years {
+  position: relative;
+  grid-column: 2;
+  margin-inline-end: 52px;
+}
+
+.timeline-axis__year {
+  position: absolute;
+  transform: translateX(-50%);
+}
+
+.timeline-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 14px;
+  font-size: 14px;
+}
+
+.timeline-legend__item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.timeline-legend__swatch {
+  width: 18px;
+  height: 14px;
+  border-radius: 3px;
+}
+
+@media (max-width: 700px) {
+  .timeline-axis {
+    grid-template-columns: 128px minmax(0, 1fr);
+  }
+
+  .timeline-axis__years {
+    margin-inline-end: 34px;
+  }
+
+  .timeline-axis__year--optional {
+    display: none;
+  }
+}

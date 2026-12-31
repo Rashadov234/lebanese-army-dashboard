@@ -1,0 +1,93 @@
+.roster-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.roster-table th,
+.roster-table td {
+  border-bottom: 1px solid var(--line);
+  text-align: start;
+  vertical-align: top;
+}
+
+.roster-table th button {
+  min-height: 44px;
+  padding: 10px 8px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-weight: 700;
+  text-align: start;
+}
+
+.roster-table td {
+  padding: 9px 8px;
+}
+
+.roster-table tbody tr {
+  cursor: pointer;
+}
+
+.roster-table tbody tr:hover {
+  background: var(--soft);
+}
+
+.roster-table small {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.roster-table__number {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.roster-table__name {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--link);
+  font-weight: 700;
+  text-align: start;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.roster-table__dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-inline-end: 7px;
+  border-radius: 50%;
+}
+
+/* On phones each row becomes a block of "label: value" lines. */
+@media (max-width: 700px) {
+  .roster-table thead {
+    display: none;
+  }
+
+  .roster-table tr {
+    display: grid;
+    padding-block: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .roster-table td {
+    display: grid;
+    grid-template-columns: 7em 1fr;
+    padding: 3px 0;
+    border: 0;
+  }
+
+  .roster-table td::before {
+    content: attr(data-label);
+    color: var(--muted);
+  }
+
+  .roster-table small {
+    grid-column: 2;
+  }
+}

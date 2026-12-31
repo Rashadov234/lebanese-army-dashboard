@@ -1,0 +1,71 @@
+/*
+ * Colours used across the page. Dark mode follows the reader's system.
+ * Setting data-theme="light" or data-theme="dark" on <html> forces one theme.
+ */
+:root {
+  color-scheme: light;
+
+  --navy: #1e3a5f;
+  --teal: #0a7f9c;
+  --focus: #0c9fc1;
+  --button: linear-gradient(135deg, #0a7f9c, #2c8ba4);
+  --button-shadow: 0 4px 12px #0c9fc12e;
+  --card-shadow: 0 1px 2px #1018280a;
+
+  --page: #fff;
+  --surface: #fff;
+  --tint: #f3f8fa;
+  --soft: #e8f4f8;
+  --line: #dfe8ef;
+  --ink: #1e3a5f;
+  --body: #475569;
+  --muted: #5b6b80;
+  --link: #0a7f9c;
+  --hero: linear-gradient(135deg, #eaf7fa, #fff 55%);
+
+  /* One colour per governorate; --region-none is for places with no officer. */
+  --region-akkar: #0a86a5;
+  --region-mount-lebanon: #5f8420;
+  --region-beirut: #1e3a5f;
+  --region-bekaa: #dfa02e;
+  --region-south-lebanon: #b94f4f;
+  --region-nabatieh: #7a64bb;
+  --region-none: #dbe3ea;
+}
+
+/* Keep the two dark blocks below identical. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --page: #0c1828;
+    --surface: #13253d;
+    --tint: #11223a;
+    --soft: #123349;
+    --line: #2b4562;
+    --ink: #e6eef7;
+    --body: #b8c6d6;
+    --muted: #9fb0c3;
+    --link: #5bb2c6;
+    --hero: linear-gradient(135deg, #132a44, #0c1828 60%);
+    --region-beirut: #4d76ab;
+    --region-mount-lebanon: #6c9427;
+    --region-none: #24405c;
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --page: #0c1828;
+  --surface: #13253d;
+  --tint: #11223a;
+  --soft: #123349;
+  --line: #2b4562;
+  --ink: #e6eef7;
+  --body: #b8c6d6;
+  --muted: #9fb0c3;
+  --link: #5bb2c6;
+  --hero: linear-gradient(135deg, #132a44, #0c1828 60%);
+  --region-beirut: #4d76ab;
+  --region-mount-lebanon: #6c9427;
+  --region-none: #24405c;
+}

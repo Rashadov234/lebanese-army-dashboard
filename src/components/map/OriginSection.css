@@ -1,0 +1,18 @@
+.origin__columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 18px;
+}
+
+.origin__note {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+@media (max-width: 860px) {
+  .origin__columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

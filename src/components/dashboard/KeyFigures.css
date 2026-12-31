@@ -1,0 +1,27 @@
+.key-figures {
+  padding-bottom: 0;
+}
+
+.key-figures__grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 1080px) {
+  .key-figures__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .key-figures__grid {
+    gap: 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  .key-figures__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

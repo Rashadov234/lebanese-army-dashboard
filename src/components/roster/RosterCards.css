@@ -1,0 +1,76 @@
+.roster-cards {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.roster-cards__empty {
+  grid-column: 1 / -1;
+}
+
+.roster-card {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  overflow: hidden;
+  padding: 16px 14px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--card-shadow);
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.35;
+  text-align: start;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.roster-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px #1018281f;
+}
+
+.roster-card:active {
+  transform: scale(0.97);
+}
+
+.roster-card__badge {
+  margin-bottom: 10px;
+}
+
+.roster-card__name {
+  font-size: 17px;
+  line-height: 1.25;
+}
+
+.roster-card__post {
+  margin-top: 8px;
+  padding: 3px 11px;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.roster-card__post--commander {
+  background: var(--navy);
+}
+
+.roster-card__post--chief {
+  background: var(--teal);
+}
+
+@media (max-width: 1000px) {
+  .roster-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .roster-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}

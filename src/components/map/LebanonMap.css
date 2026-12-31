@@ -1,0 +1,57 @@
+.lebanon-map {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.lebanon-map text {
+  fill: var(--ink);
+  font-family: Cairo, system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+/* Zooming moves the whole drawing. */
+.lebanon-map__areas {
+  transition: transform 0.85s cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+.lebanon-map__caza {
+  stroke: var(--surface);
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+  transition:
+    opacity 0.5s,
+    filter 0.2s;
+}
+
+.lebanon-map__caza--clickable {
+  cursor: pointer;
+}
+
+.lebanon-map__caza--clickable:hover,
+.lebanon-map__caza--highlighted {
+  filter: brightness(1.18);
+}
+
+.lebanon-map__caza--faded {
+  opacity: 0.12;
+}
+
+.lebanon-map__town {
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  pointer-events: none;
+  animation: map-label-enter 0.4s 0.45s both;
+}
+
+/* Labels and town names wait until the zoom is nearly finished. */
+@keyframes map-label-enter {
+  from {
+    opacity: 0;
+  }
+}

@@ -1,0 +1,63 @@
+.figure-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--card-shadow);
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.45;
+  text-align: start;
+}
+
+/* Coloured strip along the top edge. */
+.figure-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: linear-gradient(to right, var(--accent), transparent);
+  transition: height 0.25s;
+}
+
+.figure-card__value {
+  display: block;
+  font-size: clamp(22px, 2.4vw, 30px);
+  line-height: 1.2;
+}
+
+.figure-card__label {
+  display: block;
+  color: var(--ink);
+  font-size: 16px;
+}
+
+button.figure-card {
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+button.figure-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px #10182818;
+}
+
+button.figure-card:hover::before {
+  height: 7px;
+}
+
+button.figure-card:active {
+  transform: scale(0.97);
+}
+
+@media (max-width: 860px) {
+  .figure-card {
+    padding: 16px 14px;
+    font-size: 14px;
+  }
+}

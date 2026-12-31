@@ -1,0 +1,27 @@
+/* Builds on .figure-card, which provides the frame, the strip and the hover. */
+.figure-card.page-link-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 16px;
+  padding: 13px 16px 11px;
+  border-radius: 16px;
+  font-size: 14px;
+}
+
+.page-link-card__title {
+  display: block;
+  margin-bottom: 2px;
+  font-size: clamp(18px, 1.6vw, 20px);
+  line-height: 1.2;
+}
+
+.page-link-card__action {
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--button);
+  box-shadow: var(--button-shadow);
+  color: #fff;
+  font-weight: 700;
+  white-space: nowrap;
+}

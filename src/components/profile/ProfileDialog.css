@@ -1,0 +1,36 @@
+.profile-dialog {
+  width: min(680px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: 0 24px 70px #0c182873;
+  color: var(--body);
+}
+
+.profile-dialog::backdrop {
+  background: #0c182899;
+  animation: profile-backdrop-enter 0.3s;
+}
+
+@keyframes profile-backdrop-enter {
+  from {
+    opacity: 0;
+  }
+}
+
+.profile-dialog__close {
+  position: absolute;
+  top: 12px;
+  inset-inline-end: 12px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--tint);
+  color: var(--ink);
+  font-size: 22px;
+  line-height: 1;
+}

@@ -1,0 +1,10 @@
+.place-list__title {
+  margin: 0;
+  font-size: 18px;
+}
+
+.place-list__rows {
+  display: grid;
+  gap: 4px;
+  margin-top: 10px;
+}

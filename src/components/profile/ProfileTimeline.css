@@ -1,0 +1,29 @@
+.profile-timeline__strip {
+  position: relative;
+  height: 16px;
+  margin-bottom: 5px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: var(--tint);
+}
+
+.profile-timeline__term {
+  position: absolute;
+  inset-block: 0;
+  min-width: 2px;
+  border-inline-end: 1px solid var(--surface);
+  background: var(--region-none);
+}
+
+.profile-timeline__term--current {
+  min-width: 4px;
+  transform-origin: left;
+  animation: grow 0.7s 0.3s both;
+}
+
+.profile-timeline__axis {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 13px;
+}
