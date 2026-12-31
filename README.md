@@ -35,7 +35,8 @@ import it. Vercel recognises Vite, so keep the default settings and press **Depl
 
 ```
 src/
-  main.jsx            Starts React and loads the global styles
+  main.jsx            Starts React, sets the page language and direction
+  i18n.js             Language from the address, and all interface text in English and Arabic
   App.jsx             The three pages and which one is visible
   data/
     officers.js       The published record of each officer
@@ -46,7 +47,7 @@ src/
     dates.js          Date calculations and formatting
   hooks/              Address-based navigation, measuring, focus
   styles/
-    tokens.css        Colours, for light and dark mode
+    tokens.css        Colours (light only)
     global.css        Base elements and shared classes (.card, .pill)
   components/
     dashboard/        First page: title, key figures, story figures
@@ -66,7 +67,17 @@ Each component keeps its CSS in a file of the same name next to it.
   `OriginSection.jsx` are plain text, so check them too.
 - **Officers still serving:** their time is counted up to `COUNTED_UNTIL` in `src/utils/officers.js`.
 - **Colours:** edit `src/styles/tokens.css`.
+- **Wording:** interface text is in `src/i18n.js` (`EN` and `AR`). Card text is in `src/data/figures.js`,
+  written as `pick('English', 'العربية')`. Arabic ranks and languages are in `src/utils/officers.js`, and
+  Arabic caza names in `src/data/places.js`.
 
 ## Page addresses
 
-`#timeline`, `#roster`, `#portraits` (roster as cards) and `#table` (roster as a table).
+Every address starts with its language: `/en/` or `/ar/` (Arabic, right to left). `/` opens `/en/`.
+The link in the top bar switches language and keeps the open page.
+
+After the language come `#timeline`, `#roster`, `#portraits` (roster as cards) and `#table` (roster as a
+table), for example `/ar/#timeline`.
+
+`vercel.json` serves the app at `/en/` and `/ar/` and sends `/` to `/en/`. On another host, make both
+paths serve `index.html`.
