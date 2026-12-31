@@ -19,7 +19,7 @@ export default function TimelineRow({ officer, index }) {
     >
       <span className="timeline-row__officer">
         <b className="timeline-row__name">{officer.name}</b>
-        {officer.rank} · {formatTermYears(officer)}
+        {officer.rank} · <span className="timeline-row__term">{formatTermYears(officer)}</span>
       </span>
 
       <span className="timeline-row__lane ltr-time">

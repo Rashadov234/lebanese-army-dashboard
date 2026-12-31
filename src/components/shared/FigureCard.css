@@ -46,13 +46,15 @@ button.figure-card {
     box-shadow 0.2s;
 }
 
-button.figure-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 22px #10182818;
-}
+@media (hover: hover) {
+  button.figure-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px #10182818;
+  }
 
-button.figure-card:hover::before {
-  height: 7px;
+  button.figure-card:hover::before {
+    height: 7px;
+  }
 }
 
 button.figure-card:active {

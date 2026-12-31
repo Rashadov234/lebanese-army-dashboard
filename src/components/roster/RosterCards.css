@@ -27,9 +27,12 @@
     box-shadow 0.2s;
 }
 
-.roster-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 24px #1018281f;
+/* Lifting on hover only where there is a pointer: on touch screens it would stick. */
+@media (hover: hover) {
+  .roster-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px #1018281f;
+  }
 }
 
 .roster-card:active {
@@ -72,5 +75,13 @@
   .roster-cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
+  }
+
+  .roster-card {
+    padding: 14px 12px;
+  }
+
+  .roster-card__name {
+    font-size: 16px;
   }
 }

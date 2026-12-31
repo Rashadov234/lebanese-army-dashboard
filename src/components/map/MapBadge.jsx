@@ -16,6 +16,8 @@ export default function MapBadge({ officer, position, scale, onOpen }) {
       tabIndex={isVisible ? 0 : undefined}
       {...buttonProps((event) => onOpen(officer, event.currentTarget))}
     >
+      {/* Invisible, wider than the badge, so it is easy to tap on a phone. */}
+      <circle className="map-badge__hit-area" r={26} />
       {officer.post === 'commander' ? (
         <circle className="map-badge__shape" r={18} style={{ fill }} />
       ) : (

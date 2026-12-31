@@ -7,6 +7,10 @@
   pointer-events: none;
 }
 
+.map-badge__hit-area {
+  fill: transparent;
+}
+
 .map-badge__shape {
   stroke: var(--surface);
   stroke-width: 2.5;

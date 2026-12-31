@@ -63,31 +63,85 @@
   border-radius: 50%;
 }
 
-/* On phones each row becomes a block of "label: value" lines. */
+/*
+ * On phones each row becomes a compact card, in four lines:
+ *   name                 years
+ *   rank        ·  post
+ *   took post   –  left
+ *   birthplace  ·  caza
+ * Cells keep their table order: name, rank, post, took post, left, years, birthplace, caza.
+ */
 @media (max-width: 700px) {
   .roster-table thead {
     display: none;
   }
 
-  .roster-table tr {
+  .roster-table tbody tr {
     display: grid;
-    padding-block: 10px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    gap: 1px 10px;
+    padding: 12px 6px;
     border-bottom: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.45;
   }
 
-  .roster-table td {
-    display: grid;
-    grid-template-columns: 7em 1fr;
-    padding: 3px 0;
+  .roster-table tbody td {
+    padding: 0;
     border: 0;
   }
 
-  .roster-table td::before {
-    content: attr(data-label);
-    color: var(--muted);
+  /* The "no officer matches" row is a single cell. */
+  .roster-table tbody td[colspan] {
+    grid-column: 1 / -1;
   }
 
-  .roster-table small {
-    grid-column: 2;
+  .roster-table td:nth-child(1) {
+    grid-column: 1 / 3;
+    margin-bottom: 4px;
+    font-size: 16px;
+  }
+
+  .roster-table td:nth-child(2) {
+    grid-area: 2 / 1;
+  }
+
+  .roster-table td:nth-child(3) {
+    grid-area: 2 / 2;
+  }
+
+  .roster-table td:nth-child(4) {
+    grid-area: 3 / 1;
+  }
+
+  .roster-table td:nth-child(5) {
+    grid-area: 3 / 2;
+  }
+
+  /* Years served: a large number in the corner, with its label below. */
+  .roster-table td:nth-child(6) {
+    grid-area: 1 / 3 / 3 / 4;
+    color: var(--ink);
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.1;
+    text-align: end;
+  }
+
+  .roster-table td:nth-child(6)::after {
+    content: attr(data-label);
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .roster-table td:nth-child(7) {
+    grid-area: 4 / 1;
+  }
+
+  .roster-table td:nth-child(8) {
+    grid-area: 4 / 2;
   }
 }

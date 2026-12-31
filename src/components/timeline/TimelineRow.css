@@ -31,6 +31,10 @@
   font-size: 16px;
 }
 
+.timeline-row__term {
+  white-space: nowrap;
+}
+
 .timeline-row__lane {
   position: relative;
   height: 52px;

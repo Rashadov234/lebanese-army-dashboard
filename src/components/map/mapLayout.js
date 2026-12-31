@@ -88,7 +88,7 @@ export function getLabelBox(text, position, size) {
 
 export function getBadgeScale(place, width) {
   if (place.caza) return 1.1;
-  return isNarrow(width) ? 0.62 : 0.86;
+  return isNarrow(width) ? 0.74 : 0.86;
 }
 
 /**
