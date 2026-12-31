@@ -1,9 +1,8 @@
 /*
- * Colours used across the page. Dark mode follows the reader's system.
- * Setting data-theme="light" or data-theme="dark" on <html> forces one theme.
+ * Colours used across the page. Always light: there is no dark mode.
  */
 :root {
-  color-scheme: light;
+  color-scheme: only light;
 
   --navy: #1e3a5f;
   --teal: #0a7f9c;
@@ -31,41 +30,4 @@
   --region-south-lebanon: #b94f4f;
   --region-nabatieh: #7a64bb;
   --region-none: #dbe3ea;
-}
-
-/* Keep the two dark blocks below identical. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    color-scheme: dark;
-    --page: #0c1828;
-    --surface: #13253d;
-    --tint: #11223a;
-    --soft: #123349;
-    --line: #2b4562;
-    --ink: #e6eef7;
-    --body: #b8c6d6;
-    --muted: #9fb0c3;
-    --link: #5bb2c6;
-    --hero: linear-gradient(135deg, #132a44, #0c1828 60%);
-    --region-beirut: #4d76ab;
-    --region-mount-lebanon: #6c9427;
-    --region-none: #24405c;
-  }
-}
-
-:root[data-theme='dark'] {
-  color-scheme: dark;
-  --page: #0c1828;
-  --surface: #13253d;
-  --tint: #11223a;
-  --soft: #123349;
-  --line: #2b4562;
-  --ink: #e6eef7;
-  --body: #b8c6d6;
-  --muted: #9fb0c3;
-  --link: #5bb2c6;
-  --hero: linear-gradient(135deg, #132a44, #0c1828 60%);
-  --region-beirut: #4d76ab;
-  --region-mount-lebanon: #6c9427;
-  --region-none: #24405c;
 }
