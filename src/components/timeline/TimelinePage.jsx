@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import useFocusWhenShown from '../../hooks/useFocusWhenShown.js';
 import { NEWEST_FIRST, POSTS } from '../../utils/officers.js';
+import { t } from '../../i18n.js';
 import SubPage from '../shared/SubPage.jsx';
 import TimelineChart from './TimelineChart.jsx';
 import './TimelinePage.css';
@@ -14,14 +15,11 @@ export default function TimelinePage({ hidden, onBack }) {
   return (
     <SubPage hidden={hidden} onBack={onBack}>
       <h2 ref={headingRef} tabIndex={-1}>
-        Time served
+        {t.timeServed}
       </h2>
-      <p>
-        Each bar is one tenure, and the number is its length in years. Click a bar to open the
-        profile.
-      </p>
+      <p>{t.timelineIntro}</p>
 
-      <div className="timeline-page__posts" role="group" aria-label="Post">
+      <div className="timeline-page__posts" role="group" aria-label={t.post}>
         {Object.entries(POSTS).map(([key, { plural }]) => (
           <button
             key={key}
@@ -33,7 +31,7 @@ export default function TimelinePage({ hidden, onBack }) {
             {plural}
           </button>
         ))}
-        <span>{officers.length} officers</span>
+        <span>{t.officers(officers.length)}</span>
       </div>
 
       <TimelineChart officers={officers} />

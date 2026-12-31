@@ -35,7 +35,7 @@
   line-height: 1.2;
 }
 
-.profile__name-arabic {
+.profile__name-other {
   margin-inline-start: 6px;
   color: var(--muted);
   font-size: 20px;

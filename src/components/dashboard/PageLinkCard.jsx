@@ -1,3 +1,4 @@
+import { t } from '../../i18n.js';
 import '../shared/FigureCard.css';
 import './PageLinkCard.css';
 
@@ -14,7 +15,7 @@ export default function PageLinkCard({ title, text, color, onClick }) {
         <b className="page-link-card__title">{title}</b>
         {text}
       </span>
-      <span className="page-link-card__action">Open page</span>
+      <span className="page-link-card__action">{t.openPage}</span>
     </button>
   );
 }

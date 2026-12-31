@@ -1,5 +1,6 @@
 import { GOVERNORATES } from '../../data/places.js';
 import { FIRST_YEAR } from '../../utils/officers.js';
+import { t } from '../../i18n.js';
 import TimelineRow from './TimelineRow.jsx';
 import { DECADES, toPercent } from './timelineScale.js';
 import './TimelineChart.css';
@@ -17,7 +18,7 @@ export default function TimelineChart({ officers }) {
   return (
     <div className="card">
       <div className="timeline-axis">
-        <div className="timeline-axis__years">
+        <div className="timeline-axis__years ltr-time">
           {DECADES.map((year) => (
             <span
               key={year}
@@ -36,7 +37,7 @@ export default function TimelineChart({ officers }) {
       ))}
 
       <div className="timeline-legend">
-        Born in:{' '}
+        {t.bornIn}{' '}
         {LEGEND_GOVERNORATES.map((governorate) => (
           <span key={governorate} className="timeline-legend__item">
             <span

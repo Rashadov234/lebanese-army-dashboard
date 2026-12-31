@@ -1,7 +1,8 @@
 import { useMemo } from 'react';
-import { CAZAS, GOVERNORATES } from '../../data/places.js';
+import { CAZAS, GOVERNORATES, cazaLabel } from '../../data/places.js';
 import useElementWidth from '../../hooks/useElementWidth.js';
-import { OFFICERS, countBy, pluralize } from '../../utils/officers.js';
+import { t } from '../../i18n.js';
+import { OFFICERS, countBy } from '../../utils/officers.js';
 import { useOpenProfile } from '../profile/ProfileContext.js';
 import MapBadge from './MapBadge.jsx';
 import MapLabel from './MapLabel.jsx';
@@ -29,7 +30,7 @@ function getLabels(place, view, width) {
   if (!place.governorate) {
     return Object.entries(GOVERNORATE_LABEL_POSITIONS).map(([governorate, position]) => {
       const shortenName = isNarrow(width) && governorate === 'south-lebanon';
-      const name = shortenName ? 'South' : GOVERNORATES[governorate].name;
+      const name = shortenName ? t.southShort : GOVERNORATES[governorate].name;
       return {
         area: governorate,
         text: `${name} ${officersByGovernorate.get(governorate)}`,
@@ -48,7 +49,7 @@ function getLabels(place, view, width) {
 
   return cazasWithOfficers.map(({ name }) => ({
     area: name,
-    text: `${name} ${officersByCaza.get(name)}`,
+    text: `${cazaLabel(name)} ${officersByCaza.get(name)}`,
     governorate,
     position: getCazaLabelPosition(name, view),
     opens: { governorate, caza: name },
@@ -110,7 +111,7 @@ export default function LebanonMap({ place, onPlaceChange, hoveredArea, onAreaHo
         style={{ fill: `var(--region-${officerCount ? caza.governorate : 'none'})` }}
         {...pointerHandlers}
       >
-        <title>{`${governorateName}: ${pluralize(officerCount || 'no', 'officer')}`}</title>
+        <title>{`${governorateName}: ${t.areaOfficers(officerCount)}`}</title>
       </polygon>
     );
   }
@@ -122,7 +123,7 @@ export default function LebanonMap({ place, onPlaceChange, hoveredArea, onAreaHo
       ref={svgRef}
       className="lebanon-map"
       role="group"
-      aria-label="Map of Lebanon by governorate"
+      aria-label={t.mapLabel}
       viewBox={`0 0 ${size.width} ${size.height}`}
       style={{ height: size.height }}
     >

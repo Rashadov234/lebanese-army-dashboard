@@ -40,3 +40,7 @@
   transform-origin: left;
   animation: grow 0.7s both;
 }
+
+[dir='rtl'] .place-row__bar {
+  transform-origin: right;
+}

@@ -1,9 +1,10 @@
 import { useLayoutEffect, useRef } from 'react';
+import { INLINE_SIGN } from '../../i18n.js';
 import { prefersReducedMotion } from '../../utils/motion.js';
 
 const ENTER_FROM = {
   cards: 'translateY(18px) scale(0.94)',
-  table: 'translateX(-18px)',
+  table: `translateX(${-18 * INLINE_SIGN}px)`,
 };
 
 /**

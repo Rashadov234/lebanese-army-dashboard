@@ -1,3 +1,4 @@
+import { t } from '../../i18n.js';
 import { FIRST_YEAR, LAST_MOMENT, OFFICERS, POSTS } from '../../utils/officers.js';
 import './ProfileTimeline.css';
 
@@ -15,7 +16,7 @@ export default function ProfileTimeline({ officer }) {
   const currentColor = `var(--region-${officer.governorate})`;
 
   return (
-    <div>
+    <div className="ltr-time">
       {Object.keys(POSTS).map((post) => (
         <div key={post} className="profile-timeline__strip">
           {OFFICERS.filter((other) => other.post === post).map((other) => {
@@ -36,7 +37,7 @@ export default function ProfileTimeline({ officer }) {
       ))}
       <div className="profile-timeline__axis">
         <span>1945</span>
-        <span>Commanders above, chiefs below</span>
+        <span>{t.profileAxis}</span>
         <span>2026</span>
       </div>
     </div>

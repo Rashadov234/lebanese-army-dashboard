@@ -10,9 +10,20 @@
   display: block;
 }
 
+[dir='rtl'] .sub-page {
+  animation-name: sub-page-enter-rtl;
+}
+
 @keyframes sub-page-enter {
   from {
     opacity: 0;
     transform: translateX(50px);
+  }
+}
+
+@keyframes sub-page-enter-rtl {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
   }
 }

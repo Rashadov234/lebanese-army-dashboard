@@ -10,7 +10,8 @@
  * - caza:        must match a caza name in data/places.js
  * - mapPosition: birthplace, in the same coordinates as the caza outlines
  * - armyPage:    last part of his page address on lebarmy.gov.lb/en/content/
- * - degrees and registeredIn are only present when the army publishes them
+ * - degrees and registeredIn are only present when the army publishes them;
+ *   degreesArabic and registeredInArabic are their translations
  */
 export const OFFICER_RECORDS = [
   {
@@ -217,6 +218,7 @@ export const OFFICER_RECORDS = [
     children: 3,
     armyPage: 'munir-tarabay',
     degrees: 'B.A. in Law',
+    degreesArabic: 'إجازة في الحقوق',
   },
   {
     id: 'ibrahim-tannous',
@@ -405,6 +407,7 @@ export const OFFICER_RECORDS = [
     children: 3,
     armyPage: 'shawki-al-masri',
     degrees: 'B.A. in History; honorary PhD, UHM, Canada',
+    degreesArabic: 'إجازة في التاريخ؛ دكتوراه فخرية، UHM، كندا',
   },
   {
     id: 'jean-kahwagi',
@@ -440,6 +443,7 @@ export const OFFICER_RECORDS = [
     children: 3,
     armyPage: 'walid-salman',
     degrees: 'Academic degree in History',
+    degreesArabic: 'شهادة جامعية في التاريخ',
   },
   {
     id: 'hatem-mallak',
@@ -458,6 +462,7 @@ export const OFFICER_RECORDS = [
     children: 3,
     armyPage: 'hatem-mallak',
     degrees: 'Academic degree in Military Science; Lebanese Baccalaureate, Mathematics',
+    degreesArabic: 'شهادة جامعية في العلوم العسكرية؛ البكالوريا اللبنانية، فرع الرياضيات',
   },
   {
     id: 'joseph-aoun',
@@ -476,6 +481,7 @@ export const OFFICER_RECORDS = [
     children: 2,
     armyPage: 'joseph-aoun',
     degrees: 'B.A. in Political Science, International Affairs; B.A. in Military Science',
+    degreesArabic: 'إجازة في العلوم السياسية، الشؤون الدولية؛ إجازة في العلوم العسكرية',
   },
   {
     id: 'amin-el-erem',
@@ -494,6 +500,7 @@ export const OFFICER_RECORDS = [
     children: 3,
     armyPage: 'amin-el-erem',
     degrees: 'Academic degree in Military Science; Lebanese Baccalaureate, Mathematics',
+    degreesArabic: 'شهادة جامعية في العلوم العسكرية؛ البكالوريا اللبنانية، فرع الرياضيات',
   },
   {
     id: 'hassan-audi',
@@ -512,6 +519,7 @@ export const OFFICER_RECORDS = [
     children: 3,
     armyPage: 'hassan-audi',
     degrees: "Bachelor's in Military Sciences; Master's in Diplomacy and International Security; PhD in Political Science (Arabic page)",
+    degreesArabic: 'إجازة في العلوم العسكرية؛ ماجستير في الدبلوماسية والأمن الدولي؛ دكتوراه في العلوم السياسية (بحسب الصفحة العربية)',
   },
   {
     id: 'rodolphe-haykal',
@@ -530,6 +538,8 @@ export const OFFICER_RECORDS = [
     children: 2,
     armyPage: 'rodolphe-haykal',
     degrees: 'University degree in Military Sciences; Executive Diploma in Strategic and Defence Studies; Lebanese Baccalaureate, Mathematics',
+    degreesArabic: 'شهادة جامعية في العلوم العسكرية؛ دبلوم تنفيذي في الدراسات الاستراتيجية والدفاعية؛ البكالوريا اللبنانية، فرع الرياضيات',
     registeredIn: 'Aaqtanit, Sidon',
+    registeredInArabic: 'عقتنيت، صيدا',
   },
 ];

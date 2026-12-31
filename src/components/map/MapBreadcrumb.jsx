@@ -1,4 +1,5 @@
-import { GOVERNORATES } from '../../data/places.js';
+import { GOVERNORATES, cazaLabel } from '../../data/places.js';
+import { t } from '../../i18n.js';
 import './MapBreadcrumb.css';
 
 /** Lebanon › Governorate › Caza. Every step but the last leads back up. */
@@ -8,7 +9,7 @@ export default function MapBreadcrumb({ place, onPlaceChange }) {
   if (!governorate) {
     return (
       <div className="map-breadcrumb">
-        <b>Lebanon</b>
+        <b>{t.lebanon}</b>
       </div>
     );
   }
@@ -18,15 +19,16 @@ export default function MapBreadcrumb({ place, onPlaceChange }) {
   return (
     <div className="map-breadcrumb">
       <button type="button" onClick={() => onPlaceChange({})}>
-        Lebanon
+        {t.lebanon}
       </button>
-      ›
+      {t.breadcrumbSeparator}
       {caza ? (
         <>
           <button type="button" onClick={() => onPlaceChange({ governorate })}>
             {governorateName}
           </button>
-          ›<b>{caza}</b>
+          {t.breadcrumbSeparator}
+          <b>{cazaLabel(caza)}</b>
         </>
       ) : (
         <b>{governorateName}</b>

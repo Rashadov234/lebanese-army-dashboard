@@ -1,10 +1,12 @@
 import { useLayoutEffect, useRef } from 'react';
+import { INLINE_SIGN, t } from '../../i18n.js';
 import { OFFICERS, getNeighbour } from '../../utils/officers.js';
 import { prefersReducedMotion } from '../../utils/motion.js';
 import ProfileContent from './ProfileContent.jsx';
 import './ProfileDialog.css';
 
-const STEP_BY_KEY = { ArrowLeft: -1, ArrowRight: 1 };
+/** The arrow pointing towards the end of the line leads to the next officer. */
+const STEP_BY_KEY = { ArrowLeft: -INLINE_SIGN, ArrowRight: INLINE_SIGN };
 
 /** Uncovers the dialog in a circle that grows from a point on screen. */
 function revealFrom(dialog, origin) {
@@ -25,7 +27,7 @@ function revealFrom(dialog, origin) {
 function slideIn(content, step) {
   content.animate(
     [
-      { transform: `translateX(${step * 60}px)`, opacity: 0 },
+      { transform: `translateX(${step * INLINE_SIGN * 60}px)`, opacity: 0 },
       { transform: 'none', opacity: 1 },
     ],
     { duration: 320, easing: 'ease-out' },
@@ -83,7 +85,7 @@ export default function ProfileDialog({ officer, origin, onOfficerChange, onClos
         <button
           type="button"
           className="profile-dialog__close"
-          aria-label="Close"
+          aria-label={t.close}
           onClick={() => dialogRef.current.close()}
         >
           ×

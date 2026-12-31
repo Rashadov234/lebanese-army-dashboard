@@ -1,3 +1,4 @@
+import { t } from '../../i18n.js';
 import { formatTermYears } from '../../utils/officers.js';
 import { useOpenProfile } from '../profile/ProfileContext.js';
 import OfficerBadge from '../shared/OfficerBadge.jsx';
@@ -29,9 +30,7 @@ export default function RosterCards({ ref, officers }) {
       ))}
 
       {officers.length === 0 && (
-        <p className="roster-cards__empty">
-          No officer matches. Reset the filters to see all 30.
-        </p>
+        <p className="roster-cards__empty">{t.noMatch}</p>
       )}
     </div>
   );

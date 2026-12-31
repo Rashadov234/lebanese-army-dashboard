@@ -11,7 +11,7 @@ export default function MapBadge({ officer, position, scale, onOpen }) {
     <g
       className={`map-badge ${isVisible ? '' : 'map-badge--hidden'}`}
       style={{ transform: `translate(${position.x}px, ${position.y}px) scale(${scale})` }}
-      aria-label={`${officer.name}, ${officer.postLabel}`}
+      aria-label={`${officer.name} · ${officer.postLabel}`}
       aria-hidden={!isVisible}
       tabIndex={isVisible ? 0 : undefined}
       {...buttonProps((event) => onOpen(officer, event.currentTarget))}

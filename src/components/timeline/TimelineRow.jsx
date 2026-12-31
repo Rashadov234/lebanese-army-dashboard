@@ -22,7 +22,7 @@ export default function TimelineRow({ officer, index }) {
         {officer.rank} · {formatTermYears(officer)}
       </span>
 
-      <span className="timeline-row__lane">
+      <span className="timeline-row__lane ltr-time">
         {DECADES.map((year) => (
           <span
             key={year}

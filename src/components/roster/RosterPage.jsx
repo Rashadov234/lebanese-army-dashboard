@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import useFocusWhenShown from '../../hooks/useFocusWhenShown.js';
 import { OFFICERS } from '../../utils/officers.js';
+import { t } from '../../i18n.js';
 import SubPage from '../shared/SubPage.jsx';
 import RosterCards from './RosterCards.jsx';
 import RosterFilters from './RosterFilters.jsx';
@@ -32,11 +33,9 @@ export default function RosterPage({ hidden, view, onViewChange, onBack }) {
       <div className="roster-page__header">
         <div>
           <h2 ref={headingRef} tabIndex={-1}>
-            The full roster
+            {t.fullRoster}
           </h2>
-          <p className="roster-page__intro">
-            Search in English or Arabic, or filter, then click an officer to open his profile.
-          </p>
+          <p className="roster-page__intro">{t.rosterIntro}</p>
         </div>
         <ViewSwitch view={view} onChange={onViewChange} />
       </div>
@@ -48,9 +47,7 @@ export default function RosterPage({ hidden, view, onViewChange, onBack }) {
       />
 
       <p className="roster-page__count" aria-live="polite">
-        {officers.length === total
-          ? `${total} entries`
-          : `${officers.length} of ${total} entries`}
+        {t.entries(officers.length, total)}
       </p>
 
       {view === 'cards' ? (

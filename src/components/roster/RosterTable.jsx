@@ -1,3 +1,4 @@
+import { t } from '../../i18n.js';
 import { useOpenProfile } from '../profile/ProfileContext.js';
 import { COLUMNS } from './rosterQuery.js';
 import './RosterTable.css';
@@ -37,9 +38,7 @@ export default function RosterTable({ ref, officers, sort, onSort }) {
 
         {officers.length === 0 && (
           <tr>
-            <td colSpan={COLUMNS.length}>
-              No officer matches. Reset the filters to see all 30.
-            </td>
+            <td colSpan={COLUMNS.length}>{t.noMatch}</td>
           </tr>
         )}
       </tbody>
@@ -71,7 +70,7 @@ function CellContent({ column, officer }) {
         <button type="button" className="roster-table__name">
           {text}
         </button>
-        <small lang="ar">{officer.nameArabic}</small>
+        <small lang={officer.otherLang}>{officer.otherName}</small>
       </>
     );
   }

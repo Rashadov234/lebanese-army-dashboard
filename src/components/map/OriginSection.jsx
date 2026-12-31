@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { t } from '../../i18n.js';
 import LebanonMap from './LebanonMap.jsx';
 import MapBreadcrumb from './MapBreadcrumb.jsx';
 import PlaceList from './PlaceList.jsx';
@@ -6,15 +7,15 @@ import './OriginSection.css';
 
 function getMapNote({ governorate, caza }) {
   if (!governorate) {
-    return 'The map follows the place of birth the army states in each profile. North Lebanon and Baalbek-Hermel, in grey, have no officer on either roster.';
+    return t.noteAll;
   }
   if (caza === 'Chouf') {
-    return 'Eight officers from eight different towns. All of them were chiefs of staff.';
+    return t.noteChouf;
   }
   if (governorate === 'beirut') {
-    return 'Rodolphe Haykal is registered in Aaqtanit, Sidon, but placed here on his birthplace like everyone else. The source names a quarter only for Amin El Erem.';
+    return t.noteBeirut;
   }
-  return 'Round badges are army commanders and square ones are chiefs of staff.';
+  return t.noteDefault;
 }
 
 /** The birthplace map and, beside it, the list of places or officers it shows. */
@@ -30,11 +31,8 @@ export default function OriginSection({ ref, place, onPlaceChange }) {
 
   return (
     <section ref={ref}>
-      <h2>Where the army's leaders came from</h2>
-      <p>
-        Click a governorate, then a caza, to reach the towns. Click a badge to open the officer's
-        profile.
-      </p>
+      <h2>{t.mapTitle}</h2>
+      <p>{t.mapIntro}</p>
 
       <div className="origin__columns">
         <div className="card">

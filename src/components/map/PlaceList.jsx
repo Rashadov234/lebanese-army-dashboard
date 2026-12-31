@@ -1,10 +1,10 @@
-import { GOVERNORATES } from '../../data/places.js';
+import { GOVERNORATES, cazaLabel } from '../../data/places.js';
+import { t } from '../../i18n.js';
 import {
   LONGEST_TERM,
   NEWEST_FIRST,
   OFFICERS,
   countBy,
-  pluralize,
 } from '../../utils/officers.js';
 import { useOpenProfile } from '../profile/ProfileContext.js';
 import PlaceListRow from './PlaceListRow.jsx';
@@ -36,18 +36,18 @@ export default function PlaceList({ place, onPlaceChange, hoveredArea, onAreaHov
 
 function OfficerRows({ place }) {
   const openProfile = useOpenProfile();
-  const title = place.caza ?? GOVERNORATES[place.governorate].name;
+  const title = place.caza ? cazaLabel(place.caza) : GOVERNORATES[place.governorate].name;
 
   return (
     <>
       <h3 className="place-list__title">{title}</h3>
-      <small>Officers and their birthplaces. Click to open a profile.</small>
+      <small>{t.officersHere}</small>
       <div className="place-list__rows">
         {NEWEST_FIRST.filter((officer) => isInPlace(officer, place)).map((officer) => (
           <PlaceListRow
             key={officer.id}
             title={officer.name}
-            value={`${officer.yearsServedLabel} yrs`}
+            value={t.yearsShort(officer.yearsServedLabel)}
             note={officer.town}
             valueNote={officer.postLabel}
             governorate={officer.governorate}
@@ -75,20 +75,20 @@ function AreaRows({ governorate, officers, onPlaceChange, hoveredArea, onAreaHov
         (listsCazas ? officer.caza : officer.governorate) === area,
     ).length;
     const chiefs = counts.get(area) - commanders;
-    return `${pluralize(commanders, 'commander')}, ${pluralize(chiefs, 'chief')} of staff`;
+    return t.postsBreakdown(commanders, chiefs);
   }
 
   return (
     <>
       <h3 className="place-list__title">
-        {listsCazas ? `Cazas of ${GOVERNORATES[governorate].name}` : 'Governorates'}
+        {listsCazas ? t.cazasOf(GOVERNORATES[governorate].name) : t.governorates}
       </h3>
-      <small>Officers from each {listsCazas ? 'caza' : 'governorate'}. Click to enter.</small>
+      <small>{t.officersFromEach(listsCazas)}</small>
       <div className="place-list__rows">
         {areas.map(([area, count]) => (
           <PlaceListRow
             key={area}
-            title={listsCazas ? area : GOVERNORATES[area].name}
+            title={listsCazas ? cazaLabel(area) : GOVERNORATES[area].name}
             value={count}
             note={describePosts(area)}
             valueNote={`${Math.round((count / OFFICERS.length) * 100)}%`}

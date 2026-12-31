@@ -1,3 +1,5 @@
+import { pick } from '../i18n.js';
+
 const DAY_IN_MS = 24 * 60 * 60 * 1000;
 const DAYS_PER_YEAR = 365.25;
 
@@ -13,11 +15,11 @@ export function yearsBetween(startIsoDate, endIsoDate) {
   return (Date.parse(endIsoDate) - Date.parse(startIsoDate)) / DAY_IN_MS / DAYS_PER_YEAR;
 }
 
-/** '1958-07-02' becomes '2 Jul 1958'. */
+/** '1958-07-02' becomes '2 Jul 1958', or '2 تموز 1958' in Arabic (Lebanese months, Western digits). */
 export function formatDate(isoDate) {
-  return new Date(isoDate).toLocaleDateString('en-GB', {
+  return new Date(isoDate).toLocaleDateString(pick('en-GB', 'ar-LB-u-nu-latn'), {
     day: 'numeric',
-    month: 'short',
+    month: pick('short', 'long'),
     year: 'numeric',
     timeZone: 'UTC',
   });

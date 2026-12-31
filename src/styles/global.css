@@ -124,7 +124,12 @@ section > p {
   cursor: default;
 }
 
-/* Bars that draw themselves from their left edge. */
+/* Time runs left to right in both languages, so time charts stay left-to-right in Arabic. */
+.ltr-time {
+  direction: ltr;
+}
+
+/* Bars that draw themselves from their start edge. */
 @keyframes grow {
   from {
     transform: scaleX(0);
