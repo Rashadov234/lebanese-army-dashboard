@@ -1,0 +1,7 @@
+[
+  {"id":"english","name_en":"English","name_ar":"الإنكليزية"},
+  {"id":"french","name_en":"French","name_ar":"الفرنسية"},
+  {"id":"german","name_en":"German","name_ar":"الألمانية"},
+  {"id":"italian","name_en":"Italian","name_ar":"الإيطالية"},
+  {"id":"spanish","name_en":"Spanish","name_ar":"الإسبانية"}
+]

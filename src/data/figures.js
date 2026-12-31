@@ -1,23 +1,47 @@
 import { localize } from '../i18n.js';
-import FIGURES from './figures.json';
+import { TABLES } from './db.js';
 
-/** Text of the dashboard cards, from figures.json, in the page's language. */
+/** Dashboard cards, from the cards table, in the page's language and in their sort order. */
 
-function localizeCard({ title, value, label, text, ...rest }) {
-  return {
-    ...rest,
-    ...(title && { title: localize(title) }),
-    ...(value && { value: localize(value) }),
-    ...(label && { label: localize(label) }),
-    text: localize(text),
-  };
+function cardsOf(group) {
+  return TABLES.cards
+    .filter((row) => row.card_group === group)
+    .sort((a, b) => a.sort_order - b.sort_order);
 }
 
-/** Accent colours, given to the cards of a group in this order. */
-export const CARD_COLORS = FIGURES.cardColors;
+/** What a card opens: a profile, a place on the map, or a page. */
+function getOpens(row) {
+  if (row.opens_officer_id) return { officerId: row.opens_officer_id };
+  if (row.opens_governorate_id) {
+    const place = { governorate: row.opens_governorate_id };
+    if (row.opens_caza_id) place.caza = row.opens_caza_id;
+    return { place };
+  }
+  return { page: row.opens_page };
+}
 
-export const PAGE_LINKS = FIGURES.pageLinks.map(localizeCard);
-export const KEY_FIGURES = FIGURES.keyFigures.map(localizeCard);
+/** Header cards that open the timeline or the roster. */
+export const PAGE_LINKS = cardsOf('page_link').map((row) => ({
+  id: row.id,
+  page: row.opens_page,
+  title: localize(row, 'label'),
+  text: localize(row, 'text'),
+  color: row.color,
+}));
 
-/** Each story card opens one thing: a profile, a place on the map, or a page. */
-export const STORY_FIGURES = FIGURES.storyFigures.map(localizeCard);
+export const KEY_FIGURES = cardsOf('key_figure').map((row) => ({
+  id: row.id,
+  value: localize(row, 'value'),
+  label: localize(row, 'label'),
+  text: localize(row, 'text'),
+  color: row.color,
+}));
+
+export const STORY_FIGURES = cardsOf('story').map((row) => ({
+  id: row.id,
+  value: localize(row, 'value'),
+  label: localize(row, 'label'),
+  text: localize(row, 'text'),
+  color: row.color,
+  opens: getOpens(row),
+}));

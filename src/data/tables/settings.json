@@ -1,0 +1,9 @@
+[
+  {"key": "counted_until", "value": "2026-12-01", "description": "Time served by officers still in post is counted up to this date."},
+  {"key": "source_description", "value": "Lebanese Army official website (lebarmy.gov.lb), compiled by the Gherbal Initiative.", "description": "Where the officer records come from."},
+  {"key": "source_compiled_on", "value": "2026-09-01", "description": "Date the records were compiled."},
+  {"key": "commanders_url", "value": "https://www.lebarmy.gov.lb/en/army_commanders", "description": "Official list of army commanders."},
+  {"key": "chiefs_of_staff_url", "value": "https://www.lebarmy.gov.lb/en/chiefs_of_staff", "description": "Official list of chiefs of staff."},
+  {"key": "profile_url_base", "value": "https://www.lebarmy.gov.lb/en/content/", "description": "An officer profile address is this followed by officers.army_page."},
+  {"key": "arabic_initials_ignore_prefix", "value": "ال", "description": "Article left out of the last Arabic word when making an officer's initials."}
+]

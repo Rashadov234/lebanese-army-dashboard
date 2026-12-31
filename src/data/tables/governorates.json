@@ -1,0 +1,10 @@
+[
+  {"id":"akkar","name_en":"Akkar","name_ar":"عكار","text_color":"#fff","label_x":97,"label_y":13},
+  {"id":"mount-lebanon","name_en":"Mount Lebanon","name_ar":"جبل لبنان","text_color":"#fff","label_x":48,"label_y":86},
+  {"id":"beirut","name_en":"Beirut","name_ar":"بيروت","text_color":"#fff","label_x":42,"label_y":109},
+  {"id":"bekaa","name_en":"Bekaa","name_ar":"البقاع","text_color":"#1e3a5f","label_x":138,"label_y":137},
+  {"id":"south-lebanon","name_en":"South Lebanon","name_ar":"الجنوب","text_color":"#fff","label_x":14,"label_y":184},
+  {"id":"nabatieh","name_en":"Nabatieh","name_ar":"النبطية","text_color":"#fff","label_x":104,"label_y":192},
+  {"id":"north-lebanon","name_en":"North Lebanon","name_ar":"الشمال","text_color":"#fff","label_x":null,"label_y":null},
+  {"id":"baalbek-hermel","name_en":"Baalbek-Hermel","name_ar":"بعلبك-الهرمل","text_color":"#fff","label_x":null,"label_y":null}
+]

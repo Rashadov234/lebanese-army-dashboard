@@ -1,4 +1,4 @@
-import { CARD_COLORS, PAGE_LINKS } from '../../data/figures.js';
+import { PAGE_LINKS } from '../../data/figures.js';
 import { t } from '../../i18n.js';
 import { SOURCE } from '../../utils/officers.js';
 import PageLinkCard from './PageLinkCard.jsx';
@@ -21,12 +21,12 @@ export default function Hero({ onNavigate }) {
         </div>
 
         <nav className="hero__pages" id="browse" aria-label={t('browseLabel')}>
-          {PAGE_LINKS.map(({ page, title, text }, index) => (
+          {PAGE_LINKS.map(({ id, page, title, text, color }) => (
             <PageLinkCard
-              key={page}
+              key={id}
               title={title}
               text={text}
-              color={CARD_COLORS[index]}
+              color={color}
               onClick={() => onNavigate(page)}
             />
           ))}

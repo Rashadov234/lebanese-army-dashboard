@@ -1,4 +1,4 @@
-import { CARD_COLORS, STORY_FIGURES } from '../../data/figures.js';
+import { STORY_FIGURES } from '../../data/figures.js';
 import { t } from '../../i18n.js';
 import { findOfficer } from '../../utils/officers.js';
 import { useOpenProfile } from '../profile/ProfileContext.js';
@@ -18,11 +18,10 @@ export default function StoryFigures({ onNavigate, onShowOnMap }) {
     <section>
       <h2>{t('storyTitle')}</h2>
       <div className="story-figures__grid">
-        {STORY_FIGURES.map(({ opens, ...figure }, index) => (
+        {STORY_FIGURES.map(({ id, opens, ...figure }) => (
           <FigureCard
-            key={figure.label}
+            key={id}
             {...figure}
-            color={CARD_COLORS[index]}
             onClick={(event) => handleClick(opens, event.currentTarget)}
           />
         ))}

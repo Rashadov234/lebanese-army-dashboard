@@ -1,77 +1,110 @@
-import OFFICER_DATA from '../data/officers.json';
+import { TABLES, indexBy, setting } from '../data/db.js';
 import { CAZAS, cazaLabel } from '../data/places.js';
-import PLACES from '../data/places.json';
-import TERMS from '../data/terms.json';
-import { OTHER_LANG, localize, localizeOther, t } from '../i18n.js';
+import { LANG, OTHER_LANG, localize, localizeOther, t } from '../i18n.js';
 import { formatDate, toDecimalYear, yearsBetween } from './dates.js';
 
-/** Where the records come from: official list pages and the base of each profile address. */
-export const SOURCE = OFFICER_DATA.source;
+/** Official list pages and the base of each profile address, from the settings table. */
+export const SOURCE = {
+  commandersUrl: setting('commanders_url'),
+  chiefsOfStaffUrl: setting('chiefs_of_staff_url'),
+  profileUrlBase: setting('profile_url_base'),
+};
 
 /** Time served by officers still in post is counted up to this date. */
-const COUNTED_UNTIL = OFFICER_DATA.countedUntil;
+const COUNTED_UNTIL = setting('counted_until');
 
-export const FIRST_YEAR = Number(OFFICER_DATA.officers[0].startDate.slice(0, 4));
+const officerRows = [...TABLES.officers].sort((a, b) => (a.start_date < b.start_date ? -1 : 1));
+
+export const FIRST_YEAR = Number(officerRows[0].start_date.slice(0, 4));
 export const LAST_MOMENT = toDecimalYear(COUNTED_UNTIL);
 
-/** The two posts, from terms.json: { commander: { label, plural }, chief: {…} }. */
+/** The two posts, from the posts table: { commander: { label, plural }, chief: {…} }. */
 export const POSTS = Object.fromEntries(
-  Object.entries(TERMS.posts).map(([post, { label, plural }]) => [
-    post,
-    { label: localize(label), plural: localize(plural) },
+  TABLES.posts.map((row) => [
+    row.id,
+    { label: localize(row, 'label'), plural: localize(row, 'plural') },
   ]),
 );
 
 /** Shorter overlaps, in years (about a week), are only handover days. */
 const MIN_SHARED_YEARS = 0.02;
 
+const ranks = indexBy(TABLES.ranks);
+const languages = indexBy(TABLES.languages);
+const cazaRows = indexBy(TABLES.cazas);
+const governorateRows = indexBy(TABLES.governorates);
 const governorateByCaza = Object.fromEntries(CAZAS.map((caza) => [caza.id, caza.governorate]));
 
+/** Each officer's language ids, in the order of officer_languages.sort_order. */
+const languageIdsByOfficer = Object.groupBy(
+  [...TABLES.officerLanguages].sort((a, b) => a.sort_order - b.sort_order),
+  (row) => row.officer_id,
+);
+
 /**
- * First letters of the first and last words. The last word loses the locale's
- * initialsIgnorePrefix (the Arabic article), and a zero-width non-joiner keeps
- * Arabic letters from joining into one shape.
+ * First letters of the first and last words. In Arabic the last word loses the
+ * article (the arabic_initials_ignore_prefix setting), and a zero-width non-joiner
+ * keeps the two letters from joining into one shape.
  */
 function getInitials(name) {
   const words = name.split(' ');
-  const last = words.at(-1).replace(new RegExp(`^${t('initialsIgnorePrefix')}`), '');
-  return `${words[0][0]}\u200c${last[0]}`.toUpperCase();
+  if (LANG !== 'ar') return (words[0][0] + words.at(-1)[0]).toUpperCase();
+  const prefix = setting('arabic_initials_ignore_prefix');
+  const last = words.at(-1).startsWith(prefix) ? words.at(-1).slice(prefix.length) : words.at(-1);
+  return `${words[0][0]}\u200c${last[0]}`;
 }
 
 /**
- * The records of officers.json plus everything the page works out from them.
- * Text fields are in the page's language; otherName and otherTown are in the
- * other one (otherLang), and searchText holds both, for the roster search.
+ * Officer rows joined with their rank, caza, governorate and languages, plus
+ * everything the page works out from them. Text is in the page's language;
+ * otherName and otherTown are in the other one (otherLang), and searchText
+ * holds both languages, for the roster search.
  */
-export const OFFICERS = OFFICER_DATA.officers.map((record) => {
-  const lastDate = record.endDate ?? COUNTED_UNTIL;
-  const yearsServed = yearsBetween(record.startDate, lastDate);
-  const name = localize(record.name);
-  const governorate = governorateByCaza[record.caza];
+export const OFFICERS = officerRows.map((row) => {
+  const lastDate = row.end_date ?? COUNTED_UNTIL;
+  const yearsServed = yearsBetween(row.start_date, lastDate);
+  const name = localize(row, 'name');
+  const governorate = governorateByCaza[row.caza_id];
+  const rank = ranks[row.rank_id];
 
   return {
-    ...record,
-    name,
-    otherName: localizeOther(record.name),
-    town: localize(record.town),
-    otherTown: localizeOther(record.town),
-    otherLang: OTHER_LANG,
-    rank: localize(TERMS.ranks[record.rank]),
-    languages: record.languages.map((language) => localize(TERMS.languages[language])),
-    degrees: localize(record.degrees),
-    registeredIn: localize(record.registeredIn),
-    cazaLabel: cazaLabel(record.caza),
+    id: row.id,
+    post: row.post_id,
+    caza: row.caza_id,
     governorate,
+    name,
+    otherName: localizeOther(row, 'name'),
+    town: localize(row, 'town'),
+    otherTown: localizeOther(row, 'town'),
+    otherLang: OTHER_LANG,
+    rank: localize(rank, 'name'),
+    languages: (languageIdsByOfficer[row.id] ?? []).map((link) =>
+      localize(languages[link.language_id], 'name'),
+    ),
+    degrees: localize(row, 'degrees'),
+    registeredIn: localize(row, 'registered_in'),
+    birthYear: row.birth_year,
+    children: row.children,
+    startDate: row.start_date,
+    endDate: row.end_date,
+    mapPosition: { x: row.map_x, y: row.map_y },
+    armyPage: row.army_page,
+    cazaLabel: cazaLabel(row.caza_id),
     searchText: [
-      ...Object.values(record.name),
-      ...Object.values(record.town),
-      ...Object.values(TERMS.ranks[record.rank]),
-      ...Object.values(PLACES.cazas.find((caza) => caza.id === record.caza).name),
-      ...Object.values(PLACES.governorates[governorate].name),
+      row.name_en,
+      row.name_ar,
+      row.town_en,
+      row.town_ar,
+      rank.name_en,
+      rank.name_ar,
+      cazaRows[row.caza_id].name_en,
+      cazaRows[row.caza_id].name_ar,
+      governorateRows[governorate].name_en,
+      governorateRows[governorate].name_ar,
     ].join(' '),
     initials: getInitials(name),
-    postLabel: POSTS[record.post].label,
-    startMoment: toDecimalYear(record.startDate),
+    postLabel: POSTS[row.post_id].label,
+    startMoment: toDecimalYear(row.start_date),
     endMoment: toDecimalYear(lastDate),
     yearsServed,
     yearsServedLabel: String(Math.round(yearsServed * 10) / 10),

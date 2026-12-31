@@ -1,19 +1,28 @@
 import { localize } from '../i18n.js';
-import PLACES from './places.json';
+import { TABLES } from './db.js';
 
 /**
- * Governorates and cazas of Lebanon, from places.json, with names in the page's language.
- * Each governorate id has a matching --region-<id> colour in styles/tokens.css.
+ * Governorates by id, from the governorates table, with names in the page's language.
+ * Each id has a matching --region-<id> colour in styles/tokens.css.
  */
 export const GOVERNORATES = Object.fromEntries(
-  Object.entries(PLACES.governorates).map(([id, governorate]) => [
-    id,
-    { ...governorate, name: localize(governorate.name) },
+  TABLES.governorates.map((row) => [
+    row.id,
+    {
+      name: localize(row, 'name'),
+      textColor: row.text_color,
+      labelPosition: row.label_x === null ? null : { x: row.label_x, y: row.label_y },
+    },
   ]),
 );
 
-/** Cazas, with their map outline as the "x,y" points of an SVG polygon. */
-export const CAZAS = PLACES.cazas.map((caza) => ({ ...caza, name: localize(caza.name) }));
+/** Cazas, from the cazas table, with their map outline as the "x,y" points of an SVG polygon. */
+export const CAZAS = TABLES.cazas.map((row) => ({
+  id: row.id,
+  name: localize(row, 'name'),
+  governorate: row.governorate_id,
+  outline: row.outline,
+}));
 
 const cazaNames = Object.fromEntries(CAZAS.map((caza) => [caza.id, caza.name]));
 

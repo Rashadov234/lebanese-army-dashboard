@@ -1,13 +1,12 @@
-import ar from './locales/ar.json';
-import en from './locales/en.json';
+import { TABLES } from './data/db.js';
 
 /**
  * Language of the page, taken from the first part of the address: /en/ or /ar/.
  * It is fixed for the life of the page: the language switch loads the other address.
- * All text lives in locales/<language>.json.
+ * All text lives in the translations table: one row per key (and plural form),
+ * with one column per language.
  */
-const MESSAGES = { en, ar };
-export const LANGUAGES = Object.keys(MESSAGES);
+export const LANGUAGES = ['en', 'ar'];
 export const DEFAULT_LANGUAGE = 'en';
 
 const firstPathPart = window.location.pathname.split('/')[1];
@@ -21,8 +20,17 @@ export const INLINE_SIGN = IS_RTL ? -1 : 1;
 
 const pluralRules = new Intl.PluralRules(LANG);
 
+/** key → text, or key → { pluralForm: text } for texts that depend on a number. */
+const MESSAGES = {};
+for (const row of TABLES.translations) {
+  const text = row[LANG];
+  if (text === null) continue;
+  if (row.plural_form === null) MESSAGES[row.key] = text;
+  else MESSAGES[row.key] = { ...MESSAGES[row.key], [row.plural_form]: text };
+}
+
 function lookUp(key) {
-  return key.split('.').reduce((node, part) => node?.[part], MESSAGES[LANG]);
+  return MESSAGES[key];
 }
 
 /**
@@ -46,14 +54,14 @@ export function hasText(key) {
   return lookUp(key) !== undefined;
 }
 
-/** Picks the page's language from a data value written as { "en": …, "ar": … }. */
-export function localize(value) {
-  return value?.[LANG];
+/** A row's column in the page's language: localize(row, 'name') reads name_en or name_ar. */
+export function localize(row, column) {
+  return row[`${column}_${LANG}`];
 }
 
-/** The same value in the other language. */
-export function localizeOther(value) {
-  return value?.[OTHER_LANG];
+/** The same column in the other language. */
+export function localizeOther(row, column) {
+  return row[`${column}_${OTHER_LANG}`];
 }
 
 /** Address of the same page in the other language, keeping the section in the hash. */

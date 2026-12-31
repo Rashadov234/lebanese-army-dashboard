@@ -17,7 +17,7 @@ export function yearsBetween(startIsoDate, endIsoDate) {
 
 /**
  * '1958-07-02' becomes '2 Jul 1958', or '2 تموز 1958' in Arabic.
- * The locale and month style come from dateLocale and dateMonth in locales/<language>.json.
+ * The locale and month style are the dateLocale and dateMonth rows of the translations table.
  */
 export function formatDate(isoDate) {
   return new Date(isoDate).toLocaleDateString(t('dateLocale'), {

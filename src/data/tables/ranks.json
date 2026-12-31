@@ -1,0 +1,6 @@
+[
+  {"id":"general","name_en":"General","name_ar":"عماد"},
+  {"id":"major-general","name_en":"Major General","name_ar":"لواء"},
+  {"id":"major-general-psc","name_en":"Major General P.S.C","name_ar":"لواء ركن"},
+  {"id":"brigadier-general","name_en":"Brigadier General","name_ar":"عميد"}
+]
